@@ -1,10 +1,10 @@
 [![MinusByte，在 Mac 上压缩图片、视频和 PDF](docs/img/hero-zh.png)](https://zjyart.github.io/MinusByte/zh.html)
 
-[**下载 Mac 版 ↓**](https://github.com/zjyart/MinusByte/releases/download/v0.10.0/MinusByte-0.10.0-Mac.zip)　·　[浏览产品页](https://zjyart.github.io/MinusByte/zh.html)　·　[English](README.md)　·　[更新记录](https://github.com/zjyart/MinusByte/releases/latest)
+[**下载 Mac 版 ↓**](https://github.com/zjyart/MinusByte/releases/download/v0.10.1/MinusByte-0.10.1-Mac.zip)　·　[浏览产品页](https://zjyart.github.io/MinusByte/zh.html)　·　[English](README.md)　·　[更新记录](https://github.com/zjyart/MinusByte/releases/latest)
 
 **Apple 芯片 · macOS 15 或更高版本 · ZIP 约 5.0 MB**
 
-解压后把 MinusByte 移到「应用程序」。当前版本采用本机临时签名，**未经 Apple 公证**。macOS 可能阻止首次打开，请先核对来源和 [SHA-256 校验值](https://github.com/zjyart/MinusByte/releases/download/v0.10.0/SHA256SUMS.txt)。
+解压后把 MinusByte 移到「应用程序」。当前版本采用本机临时签名，**未经 Apple 公证**。macOS 可能阻止首次打开，请先核对来源和 [SHA-256 校验值](https://github.com/zjyart/MinusByte/releases/download/v0.10.1/SHA256SUMS.txt)。
 
 ## 能压到多小？
 

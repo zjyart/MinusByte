@@ -1,10 +1,10 @@
 [![MinusByte on macOS. Compress images, videos and PDFs with live size estimates.](docs/img/hero.png)](https://zjyart.github.io/MinusByte/)
 
-[**Download for Mac ↓**](https://github.com/zjyart/MinusByte/releases/download/v0.10.0/MinusByte-0.10.0-Mac.zip)　·　[Explore the app](https://zjyart.github.io/MinusByte/)　·　[简体中文](README.zh-CN.md)　·　[Release notes](https://github.com/zjyart/MinusByte/releases/latest)
+[**Download for Mac ↓**](https://github.com/zjyart/MinusByte/releases/download/v0.10.1/MinusByte-0.10.1-Mac.zip)　·　[Explore the app](https://zjyart.github.io/MinusByte/)　·　[简体中文](README.zh-CN.md)　·　[Release notes](https://github.com/zjyart/MinusByte/releases/latest)
 
 **Apple Silicon · macOS 15 or later · 5.0 MB ZIP**
 
-Unzip and move MinusByte to Applications. This build is ad hoc signed and **has not been notarized by Apple**. macOS may block the first launch. Verify the download against [SHA256SUMS.txt](https://github.com/zjyart/MinusByte/releases/download/v0.10.0/SHA256SUMS.txt) before deciding whether to open it.
+Unzip and move MinusByte to Applications. This build is ad hoc signed and **has not been notarized by Apple**. macOS may block the first launch. Verify the download against [SHA256SUMS.txt](https://github.com/zjyart/MinusByte/releases/download/v0.10.1/SHA256SUMS.txt) before deciding whether to open it.
 
 ## How small can it go?
 
