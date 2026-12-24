@@ -1,0 +1,54 @@
+/* The hero uses the same panel as the project reader, on the existing mosaic. */
+.hero.mp-study{grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);padding-block:clamp(24px,3vw,42px)}
+.experience{min-width:0;position:relative;display:grid;grid-template-columns:minmax(0,1fr);place-items:center}
+.hero.mp-study .mp-studio,.experience .show{grid-column:1;grid-row:1}
+.hero.mp-study .mp-studio{width:100%;max-width:485px;height:clamp(536px,51vw,634px);padding:0;gap:15px;background:none;visibility:hidden}
+.hero.mp-study .mp-studio[data-loaded]{visibility:visible}
+.mp-studio[data-loaded]+.show{display:none}
+.hero.mp-study .mp-scenes{background:#f9fcffac}
+.hero.mp-study .mp-readout{justify-self:center;max-width:100%;border-radius:13px;background:#f9fcffaf;padding:5px 5px 5px 12px}
+.hero.mp-study .mp-readout:has(.mb-choice[hidden]){padding-inline:10px;min-height:45px}
+.hero.mp-study .mp-note{color:#42536a}
+.hero.mp-study .mp-readout .mb-choice{background:#fff}
+.hero.mp-study .mp-readout .mb-choice:hover{background:#eff5ff}
+.mp-inspect{color:#182944}
+.mp-inspect[open]{display:block}
+html:has(.mp-inspect[open]){overflow:hidden}
+.story,.icon-study{width:87%;margin-inline:auto;padding-block:clamp(54px,7vw,96px);scroll-margin-top:12px}
+.story{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:7%;align-items:center;border-bottom:1px solid #17243620}
+.story.space{grid-template-columns:minmax(0,1.22fr) minmax(0,.78fr)}
+.story.space figure{order:-1}
+.story .caption{min-width:0}
+.story .eyebrow{font:16px/1.3 Grid,monospace;letter-spacing:-.04em;color:#2f609e}
+.story h2{font-size:clamp(29px,3.55vw,49px);text-wrap:balance;line-height:1.13;letter-spacing:-.045em;margin:16px 0}
+html[lang^=zh] .story h2{line-height:1.25;letter-spacing:0}
+.story p{font-size:clamp(16px,1.52vw,19px);line-height:1.56;text-wrap:pretty;max-width:34ch;color:#475c76}
+.story figure{min-width:0;container-type:inline-size}
+.story iframe,.icon-study iframe{display:block;border:0;width:100%}
+.compare iframe{height:calc(56.28cqw + 114px)}
+.space iframe{height:clamp(325px,60cqw,420px);border-radius:18px}
+.subjects iframe{height:calc(62.5cqw + 63px)}
+.icon-study iframe{height:430px}
+@media(max-width:980px){.story,.icon-study{width:92%}.story,.story.space{gap:5%}.story .eyebrow{font-size:14px}}
+@media(max-width:740px){
+ .hero.mp-study,.story,.story.space{grid-template-columns:minmax(0,1fr)}
+ .story,.story.space{gap:25px}.story.space figure{order:0}
+ .hero.mp-study{padding:42px 4.2% 26px;gap:28px}
+ .hero.mp-study .mp-studio{height:clamp(488px,149vw,670px);gap:12px}
+ .experience .show{width:min(100%,308px)}
+ .story h2{margin:10px 0}
+ .story p{max-width:37ch}
+ .icon-study iframe{height:684px}
+ .space iframe{border-radius:14px}
+}
+@media(max-width:355px){.hero.mp-study{padding-inline:3%}.story,.icon-study{width:96%}.hero.mp-study .mp-readout{padding-left:7px}.story .eyebrow{font-size:13px}}
+@media(scripting:none){.story,.icon-study iframe,.hero .mp-studio{display:none}.icon-study{padding:0;width:100%}}
+/* Tabbing between the top panel and lower samples should reveal the control immediately. */
+html:has(.experience){scroll-behavior:auto}
+@media(prefers-reduced-motion:no-preference){html:has(#info:target){scroll-behavior:smooth}}
+
+.hero .show .screen img:not(:first-child){display:none}
+.hero .show #b:checked~figure img:nth-child(2),
+.hero .show #c:checked~figure img:nth-child(3),
+.hero .show #d:checked~figure img:nth-child(4){display:block}
+@media(min-width:741px){.hero h1{font-size:clamp(46px,5.88vw,81px)}}

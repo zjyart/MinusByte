@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MinusByte · PNG 实测</title>
+<link rel="stylesheet" href="icon.css">
+</head>
+<body>
+<main>
+  <div class="results">
+    <div class="format">PNG / <span id="quality">Q80</span></div>
+    <h2 aria-live="polite"><span id="prefix">省下 </span><em>66.7%</em><span id="suffix"></span></h2>
+    <p>尺寸和透明度不变。选一个节省比例，拖动分界线看细节。</p>
+    <div class="sizes">
+      <div class="row"><span>原图</span><b>1,680,260 B</b></div>
+      <div class="meter" aria-hidden="true"></div>
+      <div class="row"><span>副本</span><b id="bytes">560,338 B</b></div>
+      <div class="meter compressed" aria-hidden="true"></div>
+    </div>
+    <nav aria-label="按节省比例选择 PNG 画质"></nav>
+  </div>
+  <figure>
+    <div class="split" id="split">
+      <div class="layers"><img id="copy" src="icon-q80.png" width="1254" height="1254" alt="PNG 副本">
+        <div class="original"><img src="icon-original.png" width="1254" height="1254" alt="原始图标"></div>
+      </div>
+      <input type="range" min="0" max="100" value="50" aria-label="拖动对比原图与压缩图">
+      <span class="grip" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5m8-10 5 5-5 5"/></svg></span>
+    </div>
+    <figcaption>
+      <span id="before">原图</span>
+      <button type="button" id="zoom" aria-controls="split" aria-pressed="false"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6.3"/><path d="m13.4 13.4 4.4 4.4M6 8.5h5"/><path class="plus" d="M8.5 6v5"/></svg><span>放大细节</span></button>
+      <span id="after">副本</span>
+    </figcaption>
+  </figure>
+</main>
+<script src="weights.js"></script><script src="metrics.js"></script>
+<script src="icon.js"></script>
+</body></html>

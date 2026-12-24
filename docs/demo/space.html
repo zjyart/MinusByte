@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MinusByte · 省下的空间</title>
+<link rel="stylesheet" href="choice.css"><style>
+@font-face{font-family:Grid;src:url(Lime.ttf)}
+*{box-sizing:border-box}
+body{margin:0;height:100dvh;background:#17243a;color:white;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(16px,4vw,38px);gap:16px;font:14px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+header,footer,nav,button{display:flex;align-items:center}header,footer{justify-content:space-between;gap:10px}
+h2{font:normal clamp(21px,6vw,43px)/1 Grid,monospace;letter-spacing:-.05em;margin:0}
+#label{font:500 clamp(13px,2.5vw,16px) -apple-system,sans-serif;color:#bdcfe8;margin:0 0 10px}
+img{width:clamp(54px,12vw,86px)}
+section{flex:1;min-height:0}canvas{width:100%;height:100%;display:block}
+footer{flex-wrap:wrap}
+button{justify-content:center;background:none;border:none;color:inherit;font:normal 17px/1.2 Grid,monospace;border-radius:10px;min-width:47px;padding:9px 13px;cursor:pointer;touch-action:manipulation}
+nav{gap:2px;background:#ffffff12;padding:3px;border-radius:13px}
+nav button[aria-pressed=true]{color:#14233b;background:#f6faff}
+#icon{padding:0}#icon img{filter:drop-shadow(0 4px 6px #0002)}
+#icon:focus-visible,button:focus-visible{outline:2px solid #a4d6ff;outline-offset:3px}
+#icon:active,nav button:active{transform:scale(.95)}
+output{font:normal clamp(14px,3.15vw,20px) Grid,monospace}
+@media(max-width:485px){footer{flex-direction:column;align-items:stretch;gap:14px}nav button{flex:1;padding:7px 0;font-size:15px}output{text-align:center}}
+@media(hover:hover){nav button[aria-pressed=false]:hover{background:#ffffff16}}
+
+header>div:first-child{flex:1}
+.mb-choice{background:#ffffff12;color:white;border-color:#ffffff30;font-size:14px}
+.mb-choice:hover{background:#ffffff20}.mb-choice:focus-within{outline-color:#a4d6ff}
+#label{margin-bottom:7px}
+h2{font-size:clamp(20px,5.6vw,42px)}
+nav{flex-shrink:0}
+nav button{padding-inline:clamp(5px,1.45vw,13px);font-size:clamp(14px,2.5vw,17px)}
+footer{gap:10px}
+@media(max-width:530px){footer{flex-direction:column;align-items:stretch}nav button{flex:1}output{text-align:center}body{gap:12px}}
+@media(max-width:429px){header{display:grid;grid-template-columns:1fr auto;row-gap:9px}#icon{grid-column:2;grid-row:1}.mb-choice{grid-column:1/-1;padding:5px;min-height:34px}body{gap:10px}.mb-choice{font-size:13px}nav button{height:32px;padding-block:3px}}
+</style>
+<header><div><p id="label">三份文件共省下</p><h2>12.94 MB</h2></div><label class="mb-choice"><span></span><select aria-label="选择整批节省比例"></select></label><button id="icon" title="切换应用图标" aria-label="切换到晴空方格图标"><img src="Silver.png" alt=""></button></header>
+<section><canvas aria-label="亮色像素代表压缩后保留的文件体积"></canvas></section>
+<footer><nav aria-label="输出质量"><button>Q40</button><button>Q62</button><button>Q80</button><button>Q92</button></nav><output>15.27 → 2.33 MB</output></footer>
+<script src="weights.js"></script><script src="metrics.js"></script>
+<script>
+const buttons=[...document.querySelectorAll('nav button')],head=document.querySelector('h2'),out=document.querySelector('output'),icon=document.querySelector('#icon'),canvas=document.querySelector('canvas'),c=canvas.getContext('2d'),reduced=matchMedia('(prefers-reduced-motion: reduce)')
+const {en,text,options,connect,sample}=mbSamples
+const ratio=document.querySelector('select')
+options(ratio,[0,1,2])
+if(en){
+ document.documentElement.lang='en';document.title='MinusByte · Batch savings'
+ document.querySelector('#label').textContent='Saved across 3 files'
+ icon.title='Switch app icon';icon.setAttribute('aria-label',icon.title)
+ document.querySelector('nav').setAttribute('aria-label','Quality presets')
+ ratio.setAttribute('aria-label','Choose batch savings')
+}
+const total=sample(80).raw,mb=n=>(n/1e6).toFixed(2)
+let blue=false,target=0,current=0,raf=0,seen=false,first=true
+function draw(){
+ let w=canvas.width,h=canvas.height,cols=w<420*devicePixelRatio?25:50,rows=Math.max(3,Math.round(cols*h/w)),s=Math.min(w/cols,h/rows)
+ c.clearRect(0,0,w,h)
+ for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){
+  const progress=Math.max(0,Math.min(1,current*cols*rows-(i*rows+j))),x=(i+.5)*w/cols,y=(j+.5)*h/rows
+  const size=(.46+.31*progress)*s
+  c.fillStyle=blue?'#54b5ff':'#d8e6fa';c.globalAlpha=.14+.86*progress
+  c.fillRect(x-size*.5,y-size*.5,size,size)
+ }
+ c.globalAlpha=1
+}
+function render(){
+ cancelAnimationFrame(raf)
+ if(!seen||document.hidden)return
+ if(reduced.matches)current=target
+ let from=current,start=performance.now()
+ function tick(time){
+  const t=Math.min(1,Math.max(0,(time-start)/540))
+  current=from+(target-from)*(1-(1-t)**3)
+  draw()
+  if(t<1 && from!==target)raf=requestAnimationFrame(tick)
+ }
+ tick(start)
+}
+function set(q){
+ const {result:n,saving}=sample(q)
+ const i=buttons.findIndex(b=>b.textContent==='Q'+q)
+ ratio.value=q
+ document.querySelector('.mb-choice span').textContent='Q'+q+' · '+text('节省 ','Save ')+saving
+ buttons.forEach((el,k)=>el.setAttribute('aria-pressed',i===k))
+ target=n/total;head.textContent=mb(total-n)+' MB'
+ out.textContent=mb(total)+' → '+mb(n)+' MB'
+ canvas.setAttribute('aria-label',text('亮色代表压缩后保留的体积，节省 ','Bright pixels show the remaining size. Saved ')+saving)
+ if(first){current=1;first=false}
+ render()
+}
+icon.onclick=()=>{
+ blue=!blue
+ const img=icon.querySelector('img')
+ img.src=blue?'Sky.png':'Silver.png'
+ const brand=window.frameElement?.ownerDocument.querySelector('.mp-brand .brand-icon')
+ if(brand)brand.style.backgroundImage='url('+img.src+')'
+ icon.setAttribute('aria-label',en?'Switch app icon':blue?'切换到银灰墨字图标':'切换到晴空方格图标')
+ if(!reduced.matches)img.animate([{transform:'rotate(-8deg) scale(.88)'},{transform:'rotate(3deg) scale(1.05)'},{transform:'none'}],{duration:310,easing:'ease-out'})
+ draw()
+}
+const choose=connect(set)
+buttons.forEach(b=>b.onclick=()=>choose(b.textContent.slice(1)))
+ratio.onchange=()=>choose(ratio.value)
+new ResizeObserver(()=>{const d=Math.min(2,devicePixelRatio);canvas.width=Math.round(canvas.clientWidth*d);canvas.height=Math.round(canvas.clientHeight*d);draw()}).observe(canvas)
+new IntersectionObserver(([e])=>{seen=e.isIntersecting;render()},{threshold:.15}).observe(canvas)
+document.addEventListener('visibilitychange',render)
+</script></html>

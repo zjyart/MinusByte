@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MinusByte · 选择要留下的主体</title>
+<style>
+*{box-sizing:border-box}
+body,figure{margin:0}
+body{font:500 clamp(12px,1.85vw,15px)/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:#17263f}
+figure{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:1.6;background:#364b65 repeating-conic-gradient(#40556f 0 25%,transparent 0 50%) 50% /clamp(18px,4vw,32px) clamp(18px,4vw,32px);border-radius:15px}
+img{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;transition:opacity .35s ease}
+.word{clip-path:inset(0 0 43.6% 0)}
+.cloud{clip-path:inset(56.4% 0 0 0)}
+[data-view=word] .cloud,[data-view=cloud] .word,figure:not([data-view=original]) .original{opacity:0}
+nav{display:grid;grid-template-columns:repeat(4,1fr);margin:12px auto 0;max-width:460px;gap:3px;padding:4px;border-radius:15px;background:#dee7f4}
+button{font:inherit;background:transparent;min-width:0;min-height:38px;padding:5px 0;border:0;border-radius:11px;color:inherit;cursor:pointer;transition:background .2s,color .2s}
+button[aria-pressed=true]{background:#17263f;color:white;box-shadow:0 2px 5px #162b481f}
+button:focus-visible{outline:2px solid #1760bb;outline-offset:2px}
+@media(hover:hover){button:not([aria-pressed=true]):hover{background:#f8fbff}}
+@media(max-width:380px){figure{border-radius:11px}nav{gap:1px}button{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<figure data-view="original" role="img" aria-label="蓝天下的 MinusByte 字标和云朵">
+<img alt="" src="subjects-015.png" class="word" width="1560" height="975">
+<img alt="" src="subjects-015.png" class="cloud" width="1560" height="975">
+<img alt="" src="subjects-015.jpg" class="original" width="1560" height="975">
+</figure>
+<nav aria-label="选择预览内容">
+<button data-choice="original" aria-pressed="true">原图</button>
+<button data-choice="both" aria-pressed="false">两个主体</button>
+<button data-choice="word" aria-pressed="false">只留字标</button>
+<button data-choice="cloud" aria-pressed="false">只留云朵</button>
+</nav>
+<script>
+const art=document.querySelector("figure"),tabs=[...document.querySelectorAll("button")];
+const english=new URLSearchParams(location.search).get("lang")==="en";
+const descriptions={original:"蓝天下的 MinusByte 字标和云朵",both:"移除天空，透明底上保留字标和云朵",word:"透明底上只保留白色字标与橙色句点",cloud:"透明底上只保留云朵与像素尾迹"};
+if(english){
+ document.documentElement.lang='en';document.title='MinusByte · Cutout'
+ document.querySelector('nav').setAttribute('aria-label','Choose subjects')
+ Object.assign(descriptions,{original:'MinusByte logo and clouds in a blue sky',both:'Wordmark and clouds on transparency',word:'Wordmark and orange dot',cloud:'Clouds with pixel trail'})
+ art.setAttribute('aria-label',descriptions.original)
+ tabs.forEach((b,i)=>b.textContent=['Original','Both','Logo','Clouds'][i])
+}
+for(const tab of tabs)tab.addEventListener("click",()=>{
+ const choice=tab.dataset.choice;
+ for(const t of tabs)t.setAttribute("aria-pressed",String(t===tab));
+ art.dataset.view=choice;
+ art.setAttribute("aria-label",descriptions[choice]);
+});
+</script>
+</body>
+</html>

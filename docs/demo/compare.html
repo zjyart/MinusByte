@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MinusByte · 画质对比</title>
+<link rel="stylesheet" href="choice.css"><style>
+@font-face{font-family:Grid;src:url(Lime.ttf)}
+*{box-sizing:border-box}
+body{margin:0;color:#172231;font:14px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+main{width:100%;display:grid;grid-template-rows:minmax(90px,1fr) auto auto;gap:11px;height:min(100dvh,calc(56.28vw + 112px))}
+figure{position:relative;margin:0;isolation:isolate;overflow:hidden;border-radius:16px;background:#314979;--x:50%;--y:50%;--z:1}
+figure img{width:100%;height:100%;display:block;object-fit:cover;transform:scale(var(--z));transform-origin:var(--x) var(--y);pointer-events:none}
+.layer{position:absolute;inset:0}.original{clip-path:inset(0 50% 0 0)}
+.tag{position:absolute;top:13px;left:13px;font-size:12px;background:#0d1c38c4;color:white;padding:5px 11px;border-radius:20px}
+.right{left:auto;right:13px}
+.handle{width:2px;position:absolute;left:0;top:0;bottom:0;background:white;box-shadow:0 0 6px #0b13296e;pointer-events:none}
+.handle b{position:absolute;top:50%;left:1px;translate:-50% -50%;display:grid;place-items:center;width:35px;height:35px;border-radius:50%;color:#101b33;background:white;box-shadow:0 2px 5px #13182f33}
+input{margin:0;touch-action:pan-y;cursor:ew-resize}
+#split{position:absolute;inset:0;opacity:0;appearance:none;width:100%;height:100%}
+#split::-webkit-slider-thumb{appearance:none;width:1px;height:100%}
+figure:has(:focus-visible){outline:3px solid #fff;outline-offset:-4px}
+nav{display:flex;gap:2px;background:#d6dee97a;border-radius:12px;padding:3px}
+button{flex:1;border:0;background:none;font:500 13px -apple-system,sans-serif;color:#46516a;height:32px;cursor:pointer;border-radius:9px;touch-action:manipulation}
+button[aria-pressed=true]{background:white;color:#151b2b;box-shadow:0 1px 3px #18254422}
+.quality-line{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:15px;align-items:center;min-height:40px;color:#273752}
+.quality-line strong,output{font:18px Grid,monospace}output{text-align:right}
+#quality{width:100%;accent-color:#1d314e;height:32px}
+@media(hover:hover){button:hover{color:black;background:#fff9}}
+@media(prefers-reduced-motion:no-preference){figure img{transition:transform .34s cubic-bezier(.22,1,.36,1),transform-origin .34s cubic-bezier(.22,1,.36,1)}button{transition:background-color .15s}}
+@media(max-width:440px){.tag{top:8px;left:8px;font-size:11px;padding:3px 7px}.right{right:8px;left:auto}.handle b{width:26px;height:26px}.quality-line{gap:10px}.quality-line strong,output{font-size:14px}button{font-size:12px}figure{border-radius:11px}}
+
+.quality-line strong{min-width:3.2em;font-size:16px}
+#quality{min-width:0}
+@media(max-width:390px){.mb-choice{font-size:12px;padding-inline:7px}.quality-line strong{font-size:14px;min-width:2.8em}.quality-line{gap:6px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#split::-moz-range-thumb{width:1px;height:1px;border:0}
+</style>
+<main>
+<figure>
+<div class="layer"><img id="copy" src="flow-q80.jpg" alt="压缩后的 JPEG 副本"></div>
+<div class="layer original"><img src="flow.png" alt="FlowAt 海面和浮标的 PNG 原图"></div>
+<span class="tag">原图　1.80 MB</span><span class="tag right">Q80　258 KB</span>
+<div class="handle" aria-hidden="true"><b><svg viewBox="0 0 24 24" width="19" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"><path d="M9 7l-5 5 5 5m6-10 5 5-5 5"/></svg></b></div>
+<input type="range" aria-label="拖动查看原图和副本" id="split" min="0" max="100" value="50">
+</figure>
+<nav aria-label="放大查看"><button aria-pressed="true">全图</button><button aria-pressed="false">文字</button><button aria-pressed="false">浪花</button><button aria-pressed="false">浮标</button></nav>
+<div class="quality-line"><strong>Q80</strong><input type="range" id="quality" aria-label="压缩质量"><label class="mb-choice"><span>节省 85.7%</span><select aria-label="选择图片节省比例"></select></label></div>
+</main>
+<script src="weights.js"></script><script src="metrics.js"></script>
+<script>
+const $=q=>document.querySelector(q), f=$('figure'), split=$('#split'), quality=$('#quality'), right=$('.right'), copy=$('#copy')
+const options=[...document.querySelectorAll('button')], samples=[[1,50,50],[3.8,31,39],[4,46,74],[3,75,42]]
+const {en,text,stops:qs,connect,options:build,sample,bytes:format}=mbSamples
+const ratio=$('select')
+build(ratio,[0])
+if(en){
+ document.documentElement.lang='en';document.title='MinusByte · Compare'
+ options.forEach((el,i)=>el.textContent=['Full','Text','Waves','Buoy'][i])
+ $('.tag').textContent='Original　1.80 MB'
+ split.setAttribute('aria-label','Compare original and copy')
+ quality.setAttribute('aria-label','Output quality')
+ ratio.setAttribute('aria-label','Choose image savings')
+ $('nav').setAttribute('aria-label','Zoom to detail')
+ copy.alt='JPEG copy';$('.original img').alt='FlowAt original PNG'
+}
+function seek(){
+ const v=Number(split.value)
+ $('.original').style.clipPath='inset(0 '+(100-v)+'% 0 0)'
+ $('.handle').style.transform='translateX('+(f.clientWidth*v/100-1)+'px)'
+ split.setAttribute('aria-valuetext',text('原图占 '+v+'%，副本占 '+(100-v)+'%',v+'% original, '+(100-v)+'% copy'))
+ $('.tag').hidden=v*f.clientWidth/100<112
+ right.hidden=(100-v)*f.clientWidth/100<112
+}
+split.oninput=seek;new ResizeObserver(seek).observe(f)
+split.ondblclick=()=>{split.value=50;seek()}
+options.forEach((b,i)=>b.onclick=()=>{
+ const [z,x,y]=samples[i]
+ options.forEach(el=>el.setAttribute('aria-pressed',el===b))
+ f.style.setProperty('--z',z);f.style.setProperty('--x',x+'%');f.style.setProperty('--y',y+'%')
+ split.value=50;seek()
+})
+quality.min=0;quality.max=qs.length-1
+let turn=0
+const selectQuality=connect(async q=>{
+ const id=++turn,{result,saving}=sample(q,[0]),pic=new Image()
+ quality.value=qs.indexOf(q);ratio.value=q
+ $('strong').textContent='Q'+q
+ $('.mb-choice span').textContent=text('节省 ','Save ')+saving
+ quality.setAttribute('aria-valuetext',text('画质 ','Quality ')+q+'%')
+ right.textContent=text('载入中…','Loading…')
+ pic.src=q===80?'flow-q80.jpg':'q/'+q+'.jpg'
+ try{await pic.decode()}catch{if(id===turn)right.textContent=text('副本加载失败','Copy unavailable');return}
+ if(id!==turn)return
+ copy.src=pic.src
+ right.textContent='Q'+q+'　'+format(result)
+})
+quality.oninput=()=>selectQuality(qs[quality.value])
+ratio.onchange=()=>selectQuality(ratio.value)
+</script></html>
