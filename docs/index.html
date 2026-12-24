@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MinusByte · A minus button for your files | Compression for Mac</title>
-<meta name="description" content="A minus button for your files. Compress images, videos and PDFs locally on your Mac. Preview file sizes, test a clip and compare details. Keep every original."><link rel="icon" href="img/Silver.png"><link rel="stylesheet" href="style.css?v=minus-01">
+<meta name="description" content="A minus button for your files. Compress images, videos and PDFs locally on your Mac. Preview file sizes, test a clip and compare details. Keep every original."><link rel="icon" href="img/Silver.png"><link rel="stylesheet" href="style.css?v=sample-1">
 </head><body>
 <header><div class="brand"><img src="img/Silver.png" alt="">MinusByte</div><nav class="nav"><a href="zh.html" hreflang="zh-Hans">简体中文</a><a href="https://github.com/zjyart/MinusByte">GitHub ↗</a></nav></header>
 <main class="wrap">
@@ -14,29 +14,38 @@
 </div>
 <div class="show" role="group" aria-label="App screenshots"><input type="radio" id="a" name="state" checked><label for="a">Adjust</label><input type="radio" id="b" name="state" ><label for="b">Result</label><input type="radio" id="c" name="state" ><label for="c">Settings</label><input type="radio" id="d" name="state"><label for="d">Cutout</label><figure class="screen"><img src="img/quality.png" alt="Adjust"><img src="img/result.png" alt="Result"><img src="img/setup.png?v=0.15.0" alt="Settings"><img src="img/cutout.png" alt="The sky is removed. The clouds and wordmark can be selected separately."></figure></div>
 </section>
-<div class="reading">
-<section class="study update">
-<div><h2>The dot in 12.8</h2>
-<p>An upload form can tell you if your screenshot is over 5 MB. It won’t tell you if 12.8 now looks like 128.</p>
-<p>That’s why we added Compare to the results screen. Slide the divider across the price to see if the decimal point has faded. To see where the pixels changed most in the preview, click Biggest change.</p>
-<p>Every retry starts from your untouched original. MinusByte only saves a copy if it’s smaller.</p></div>
-<div class="details"><h3>Look closer at the fine print</h3>
-<p>On supported still images, Protect quality can retry at a higher setting if small marks fade. The copy may be larger. Zoom in to double-check important numbers.</p>
-<h3>Try a few seconds of a recording</h3>
-<p>Click Test and pick a moment when a menu opens or a caption appears. See how the text holds up before you compress the whole video.</p>
-<h3>Did the links in your portfolio survive?</h3>
-<p>Open Details and choose Check text &amp; links to compare extractable text and link destinations in the two PDFs, page by page.</p></div>
+<section class="sample" id="compare" aria-labelledby="saved">
+  <div class="sample-copy">
+    <h2 id="saved"><em>66.7%</em> smaller</h2>
+    <p>At 80% quality, this icon kept its dimensions and transparency.</p>
+    <p class="hint" hidden>Slide to see what changed.</p>
+    <button class="zoom" type="button" data-in="Zoom in" data-out="Zoom out" aria-controls="split" hidden>
+      <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6.3"/><path d="m13.4 13.4 4.4 4.4M6 8.5h5"/><path class="plus" d="M8.5 6v5"/></svg>
+      <span>Zoom in</span>
+    </button>
+  </div>
+  <figure class="sample-art">
+    <div class="split" id="split">
+      <div class="layers"><img src="img/icon-q80.png" width="1254" height="1254" alt="Compressed blue MinusByte icon" loading="lazy" decoding="async">
+      <div class="original"><img src="img/icon-original.png" width="1254" height="1254" alt="Original icon" loading="lazy" decoding="async"></div></div>
+      <input type="range" min="0" max="100" value="50" aria-label="Compare original and compressed images" hidden>
+      <span class="grip" hidden aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5m8-10 5 5-5 5"/></svg></span>
+    </div>
+    <figcaption><span>Original <b>1.68 MB</b></span><span>Compressed <b>560 KB</b></span></figcaption>
+  </figure>
 </section>
-<section class="study"><div><div class="eyebrow">PNG / Q80 · Earlier test</div><h2>One icon, 66.7% smaller.</h2>
-<p>We tried the blue app icon above at 80% quality. MinusByte estimated 560 KB. The exported PNG came to 560,338 bytes and kept its transparent background. This is one example. Your results will vary.</p></div>
-<div class="example"><div>Original<strong>1,680,260 B</strong></div><i></i><div>Copy<strong>560,338 B</strong></div><i></i></div></section>
-<section class="faq extras" aria-label="More ways to use MinusByte">
-<article><h3>One 10 MB limit for all your attachments?</h3><p>Drop them in together. In More options, choose Size limit, select Batch and enter 10 MB. If that target is out of reach, MinusByte will let you know.</p></article>
-<article><h3>Just the wordmark?</h3><p>Open Cutout and click the wordmark or its thumbnail. Click + and draw a box around anything you missed. Export a transparent PNG. Regular compression keeps the background.</p></article>
-<article><h3>Have time for another pass?</h3><p>For images, videos and PDFs, Deep compression tries extra passes. Turn it on in More options. It takes longer and may not save any more space.</p></article>
-<article><h3>Use those settings again</h3><p>Save a preset for next time. Check the size limit, mute setting and output format carried over from your last batch.</p></article>
+<section class="help" aria-labelledby="questions">
+  <h2 id="questions">Good to know</h2>
+  <div>
+<details id="info"><summary>How do I install it?</summary><p>Unzip MinusByte and move it to Applications. This ad hoc signed build is not notarized by Apple. macOS may block the first launch. Check the source and <a href="https://github.com/zjyart/MinusByte/releases/download/v0.15.0/SHA256SUMS.txt">verify the download</a> before opening it.</p></details>
+<details><summary>Can I set a size limit?</summary><p>Set a limit per file or for the batch in More options. MinusByte tells you if it can’t meet the target. If you have time, try Deep compression.</p></details>
+<details><summary>How can I check the result?</summary><p>Zoom in on both images, test a short video clip or check text and links in a compressed PDF. Every retry starts from the original.</p></details>
+<details><summary>Can I remove a background?</summary><p>In Cutout, select the subjects you want to keep and export a transparent PNG. Regular compression keeps the background.</p></details>
+<details><summary>Do you upload my files?</summary><p>No. Compression and cutouts run on your Mac. Usage statistics are on by default. They send a random installation ID, app and device details and daily counts to zhaojunyu.com. File contents, names, thumbnails and paths are excluded. Turn statistics off in Settings.</p></details>
+<details><summary>What about languages and updates?</summary><p>Choose English (default), 简体中文 or System in Settings. MinusByte checks for updates daily. You can check manually, wait three days or skip the next version.</p></details>
+  </div>
 </section>
-<section class="faq" id="info"><article><h3>First launch</h3><p>Unzip the download and move MinusByte to Applications. This build has an ad hoc signature and has not been notarized by Apple. macOS may block the first launch. Verify the download before deciding whether to open it.</p></article><article><h3>Updates on your terms</h3><p>MinusByte checks GitHub daily. Choose Update Now to verify, install and restart. You can also pause reminders for three days or skip the next version in Settings. If the app can’t update in this folder, choose View Downloads. You can always check manually in Settings.</p></article><article><h3>English or 简体中文</h3><p>The app starts in English. In Settings, choose English, 简体中文 or System. Your queue and quality settings stay in place.</p></article><article><h3>Your files stay on your Mac</h3><p>Usage statistics are on by default. A random installation ID, basic device details and daily counts go to zhaojunyu.com. Turn them off in Settings. File contents, names, thumbnails and paths are excluded.</p></article></section>
-</div></main>
+</main>
+<script src="compare.js" defer></script>
 <footer><span>© 2026 Junyu Zhao</span><a href="https://github.com/zjyart/MinusByte/releases/latest">Release notes & SHA-256 ↗</a><a href="https://github.com/zjyart/MinusByte/issues">Report an issue ↗</a></footer>
 </body></html>

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MinusByte · 给文件做减法 | Mac 图片、视频与 PDF 压缩</title>
-<meta name="description" content="给文件做减法。MinusByte 在 Mac 上压缩图片、视频和 PDF，无需上传文件。预估大小，试压录屏，放大对比细节，保留原件。"><link rel="icon" href="img/Silver.png"><link rel="stylesheet" href="style.css?v=minus-01">
+<meta name="description" content="给文件做减法。MinusByte 在 Mac 上压缩图片、视频和 PDF，无需上传文件。预估大小，试压录屏，放大对比细节，保留原件。"><link rel="icon" href="img/Silver.png"><link rel="stylesheet" href="style.css?v=sample-1">
 </head><body>
 <header><div class="brand"><img src="img/Silver.png" alt="">MinusByte</div><nav class="nav"><a href="index.html" hreflang="en">English</a><a href="https://github.com/zjyart/MinusByte">GitHub ↗</a></nav></header>
 <main class="wrap">
@@ -14,29 +14,38 @@
 </div>
 <div class="show" role="group" aria-label="应用截图"><input type="radio" id="a" name="state" checked><label for="a">调节</label><input type="radio" id="b" name="state" ><label for="b">完成</label><input type="radio" id="c" name="state" ><label for="c">设置</label><input type="radio" id="d" name="state"><label for="d">抠图</label><figure class="screen"><img src="img/quality-zh.png" alt="调节"><img src="img/result-zh.png" alt="完成"><img src="img/setup-zh.png?v=0.15.0" alt="设置"><img src="img/cutout-zh.png" alt="蓝色天空已移除，字标和云朵可以分别选取"></figure></div>
 </section>
-<div class="reading">
-<section class="study update">
-<div><h2>12.8 里的那个点</h2>
-<p>截图超过 5 MB，上传页面会提醒你。可要是报价单上的 12.8 看起来像 128 呢？</p>
-<p>这就是我们做「对比画质」的原因。把分界线从单价上划过去，就能对照原图，看小数点有没有变淡。想知道还有哪里变了？点「最大差异」，直接跳到预览中像素变化最大的区域。</p>
-<p>原件始终保留。想再试一次，MinusByte 会从原件重新开始。只有文件变小了，才会另存副本。</p></div>
-<div class="details"><h3>给标点多留一点空间</h3>
-<p>压缩部分静态图片时，如果小标点变淡，「智能画质保护」会尝试提高画质。副本可能会大一些，重要数字仍请放大核对。</p>
-<h3>录屏先试一小段</h3>
-<p>点「试看」，挑一段菜单展开或字幕出现的画面试压。看清小字，再决定整段视频用什么画质。</p>
-<h3>作品集压完，链接还在吗？</h3>
-<p>在「任务详情」里点「核对文字与链接」。MinusByte 会逐页比较两份 PDF，检查能提取的文字和链接目标有没有变化。</p></div>
+<section class="sample" id="compare" aria-labelledby="saved">
+  <div class="sample-copy">
+    <h2 id="saved">省下 <em>66.7%</em></h2>
+    <p>这枚图标以 80% 画质导出，保留透明背景。</p>
+    <p class="hint" hidden>拖动分界线，看看哪里变了。</p>
+    <button class="zoom" type="button" data-in="放大细节" data-out="还原大小" aria-controls="split" hidden>
+      <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6.3"/><path d="m13.4 13.4 4.4 4.4M6 8.5h5"/><path class="plus" d="M8.5 6v5"/></svg>
+      <span>放大细节</span>
+    </button>
+  </div>
+  <figure class="sample-art">
+    <div class="split" id="split">
+      <div class="layers"><img src="img/icon-q80.png" width="1254" height="1254" alt="压缩后的蓝色 MinusByte 图标" loading="lazy" decoding="async">
+      <div class="original"><img src="img/icon-original.png" width="1254" height="1254" alt="原始图标" loading="lazy" decoding="async"></div></div>
+      <input type="range" min="0" max="100" value="50" aria-label="拖动对比原图与压缩图" hidden>
+      <span class="grip" hidden aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5m8-10 5 5-5 5"/></svg></span>
+    </div>
+    <figcaption><span>原图 <b>1.68 MB</b></span><span>压缩后 <b>560 KB</b></span></figcaption>
+  </figure>
 </section>
-<section class="study"><div><div class="eyebrow">PNG / Q80 · 早期样本</div><h2>图标文件小了 66.7%</h2>
-<p>我们把上面这枚蓝色图标拖进 MinusByte，质量调到 80%。预计大小为 560 KB，导出的 PNG 实际占用 560,338 字节，保留了透明背景。不同文件的结果会有差异。</p></div>
-<div class="example"><div>原件<strong>1,680,260 B</strong></div><i></i><div>副本<strong>560,338 B</strong></div><i></i></div></section>
-<section class="faq extras" aria-label="更多用法">
-<article><h3>附件合计不能超过 10 MB？</h3><p>把几份文件一起拖进来。在「更多选项」里选「指定大小」，把「整批合计」设为 10 MB。如果压不到这个大小，MinusByte 会提示你调整设置。</p></article>
-<article><h3>只想留下图里的字标？</h3><p>打开「抠图」，点选字标或对应的圆形缩略图。漏掉的部分可以点「＋」再框选。抠图导出透明 PNG，普通压缩保留原背景。</p></article>
-<article><h3>不赶时间，多试几种压法</h3><p>对图片、视频和 PDF，都可以在「更多选项」里开启「深度压缩」。多花些时间试压，有时能再省一点空间，有时和普通压缩一样。</p></article>
-<article><h3>下次还用这套设置</h3><p>把常用设置存成预设，下次可以直接选用。开始前记得检查上次的大小上限、静音和输出格式。</p></article>
+<section class="help" aria-labelledby="questions">
+  <h2 id="questions">常见问题</h2>
+  <div>
+<details id="info"><summary>如何安装？</summary><p>解压后将 MinusByte 移到「应用程序」。当前版本采用临时签名，未经 Apple 公证，macOS 可能阻止首次打开。请先核对下载来源和 <a href="https://github.com/zjyart/MinusByte/releases/download/v0.15.0/SHA256SUMS.txt">SHA-256 校验值</a>。</p></details>
+<details><summary>可以指定文件大小吗？</summary><p>在「更多选项」里设定单个文件或整批的大小上限。压不到目标时会有提示。时间充裕时，也可以试试「深度压缩」。</p></details>
+<details><summary>怎么检查压缩效果？</summary><p>图片可以并排放大，录屏可以先试压一小段。压完 PDF，还能核对文字和链接。每次重试都从原件开始。</p></details>
+<details><summary>能去掉图片背景吗？</summary><p>打开「抠图」，点选要保留的主体，导出透明 PNG。普通压缩会保留背景。</p></details>
+<details><summary>文件会上传吗？</summary><p>不会。压缩和抠图都在 Mac 上完成。默认开启的使用统计会向 zhaojunyu.com 发送随机安装编号、应用与设备概况和每日计数，不含文件内容、名称、缩略图或路径。可在设置中关闭。</p></details>
+<details><summary>如何切换语言和检查更新？</summary><p>默认英文。在 Settings → Language 选简体中文或跟随系统。每天自动检查更新，也可手动检查、延后三天或跳过下一版。</p></details>
+  </div>
 </section>
-<section class="faq" id="info"><article><h3>首次打开</h3><p>解压后将 MinusByte 移到「应用程序」。当前版本采用本机临时签名，未经 Apple 公证。macOS 可能阻止首次打开，请先核对下载来源和校验值。</p></article><article><h3>什么时候更新，由你决定</h3><p>每天向 GitHub 检查一次。选择「立即更新」会校验签名、安装并重启，也可以暂停提醒三天，或在设置中跳过下一版本的自动提醒。当前位置无法直接更新时，点「查看下载页」即可前往 GitHub。也可随时在设置里手动检查。</p></article><article><h3>两种语言，随时切换</h3><p>初次打开默认英文。在 Settings → Language 中选择简体中文、英文或跟随系统。切换语言时，队列和质量设置都会保留。</p></article><article><h3>文件留在本机</h3><p>使用统计默认开启，可在设置中关闭。随机安装编号、设备概况和每日计数会发送到 zhaojunyu.com。统计不包含文件内容、名称、缩略图和路径。</p></article></section>
-</div></main>
+</main>
+<script src="compare.js" defer></script>
 <footer><span>© 2026 Junyu Zhao</span><a href="https://github.com/zjyart/MinusByte/releases/latest">更新记录与 SHA-256 ↗</a><a href="https://github.com/zjyart/MinusByte/issues">反馈问题 ↗</a></footer>
 </body></html>
