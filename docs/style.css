@@ -50,3 +50,15 @@ html[lang^=zh] h2,html[lang^=zh] .intro>p{letter-spacing:0;line-height:1.55}
 .update h3{margin:0 0 8px;font-size:21px;letter-spacing:-.02em;line-height:1.35;text-wrap:pretty}
 .details p+h3{margin-top:26px}
 @media(max-width:740px){.study.update{margin-bottom:40px}.update h3{font-size:19px}}
+
+.intro>p{max-width:445px;font-size:clamp(17px,1.5vw,20px);line-height:1.5;margin:22px 0 32px;text-wrap:pretty;letter-spacing:-.012em}
+.intro>p strong{display:block;color:#192232;font-size:clamp(22px,2.25vw,32px);font-weight:650;line-height:1.18;letter-spacing:-.035em;margin-bottom:12px;text-wrap:balance}
+:lang(zh) .intro>p strong{letter-spacing:0}
+:lang(zh) .intro>p{max-width:21em;line-break:strict}
+.update h2{margin-top:0}
+.update p+p{margin-top:1em}
+.extras{border-bottom:1px solid #17243628;padding-bottom:56px}
+@media(max-width:950px){.intro>p{font-size:17px}}
+@media(max-width:740px){.intro>p{font-size:16px;max-width:25em;margin:17px auto 24px;text-wrap:balance}.intro>p strong{margin-bottom:9px;font-size:clamp(19px,5.65vw,26px)}.extras{padding-bottom:36px}}
+.intro>p span{display:block}
+@media(min-width:741px){.intro>p{text-wrap:balance}}
