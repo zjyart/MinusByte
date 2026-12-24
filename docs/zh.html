@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MinusByte · 给文件做减法 | Mac 图片、视频与 PDF 压缩</title>
-<meta name="description" content="给文件做减法。MinusByte 在 Mac 上压缩图片、视频和 PDF，无需上传文件。预估大小，试压录屏，放大对比细节，保留原件。"><link rel="icon" href="img/Silver.png"><link rel="stylesheet" href="style.css?v=sample-1">
+<meta name="description" content="给文件做减法。MinusByte 在 Mac 上压缩图片、视频和 PDF，无需上传文件。预估大小，试压录屏，放大对比细节，保留原件。"><link rel="icon" href="img/Silver.png"><link rel="stylesheet" href="style.css?v=maker-1">
 </head><body>
 <header><div class="brand"><img src="img/Silver.png" alt="">MinusByte</div><nav class="nav"><a href="index.html" hreflang="en">English</a><a href="https://github.com/zjyart/MinusByte">GitHub ↗</a></nav></header>
 <main class="wrap">
@@ -33,6 +33,26 @@
     </div>
     <figcaption><span>原图 <b>1.68 MB</b></span><span>压缩后 <b>560 KB</b></span></figcaption>
   </figure>
+</section>
+<section class="help mb-letter" id="story" aria-labelledby="mb-author-title">
+<div class="mb-signed"><h2 id="mb-author-title">产品自述</h2><span>赵俊宇</span></div>
+<div class="mb-text">
+<p>做 MinusByte 时，我想让图片、视频和 PDF 的体积小一些，同时也能让我们看清那些在意的细节。至于文件要压到多小，我想把这个选择交还给你。</p>
+<p class="mb-example">举个我觉得很有趣的例子，「<span class="mb-number">12<span>.</span>8</span>」和「<span class="mb-number">128</span>」之间，只差一个小数点。</p>
+<p>一张截图里的小数点，一段录屏里的菜单文字，一份作品集里的细小标注。这些看似微不足道的细节，往往承载着最重要的信息。</p>
+<p>所以，我把文件大小预估、画质调节和压缩前后的对比，放进了一个小小的窗口。</p>
+<p>你可以拖动滑块，看看文件能变得多小。也可以放大画面，仔细检查每一处细节。遇到很长的视频，先试压几秒，再做决定。</p>
+<p>所有压缩都在你自己的 Mac 上完成。原件始终保留，随时可以重新尝试。</p>
+<p>这就是我理解的「给文件做减法」。</p>
+<p>市面上的压缩方式其实已经很多了。我只是想再往前走一步。两张图放在一起，看起来几乎没什么差别，文件还能不能再小一点？</p>
+<p>在开发 MinusByte 的过程中，我和 OpenAI 的 GPT‑6.3 Astra 一起，反复对比压缩前后的画面和数据。就这样，一点点调出了现在这个版本。</p>
+<p>这期间，我还做了三项研究。如果你感兴趣，可以点开看看。</p>
+<div class="mb-studies">
+<details><summary>整行数字挪一个像素，小数点还在吗？</summary><p>我做了两张图，一张有小数点，另一张去掉小数点，数字的位置保持不变。把整行数字挪动一个像素，再用同样的设置压成 WebP。有时，原本还能看出像素差异的两张图，压完竟然一模一样。只看整张图的误差，很容易漏掉这一点。</p></details>
+<details><summary>小数点换个颜色，压完还能分出蓝和橙吗？</summary><p>我把同一个小数点分别换成蓝色和橙色，再把 WebP 的画质从 Q40 调到 Q80。多数情况下，两张图更容易保留差异。很有趣的是，有些原本不同的图，画质调高后反而完全一样了。这里比较的是像素，人眼能不能分辨，还得另外测试。</p></details>
+<details><summary>抠图时漏掉的主体，框一下能找回来吗？</summary><p>我在带纹理背景的合成图上做了个试验。中间的主体没选全时，就沿着它的边界模拟框选一次。有些主体能补回来，有些还是会漏。把框挪开一点，结果也会跟着变。换成真实照片，手动去框，效果还需要再试。</p></details>
+</div>
+</div>
 </section>
 <section class="help" aria-labelledby="questions">
   <h2 id="questions">常见问题</h2>

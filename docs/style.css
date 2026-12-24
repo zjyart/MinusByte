@@ -115,3 +115,17 @@ html[lang^=zh] h2,html[lang^=zh] .intro>p{letter-spacing:0;line-height:1.55}
  .help p{font-size:15px}
  .zoom:not([hidden]){margin-top:16px}
 }
+
+/* A note from the maker */
+.help.mb-letter{scroll-margin-top:12px}
+.help.mb-letter>div{margin-top:0;min-width:0}
+.mb-letter .mb-signed span{display:block;margin:12px 0 0;font-size:15px;color:#485972}
+.help.mb-letter .mb-text>p{font-size:clamp(16px,1.36vw,18px);line-height:1.8;margin:0 0 1em}
+.help.mb-letter .mb-text>.mb-example{color:#181f2c;font-weight:550}
+.mb-letter .mb-number{font:1.17em/1 Grid,monospace;white-space:nowrap;letter-spacing:-.035em}
+.mb-letter .mb-number span{color:#b94504}
+.mb-letter .mb-studies{border-top:1px solid #17243628}
+@media(max-width:740px){
+ .help.mb-letter{gap:22px}
+ .mb-letter .mb-signed span{margin-top:8px}
+}

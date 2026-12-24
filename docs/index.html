@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MinusByte · A minus button for your files | Compression for Mac</title>
-<meta name="description" content="A minus button for your files. Compress images, videos and PDFs locally on your Mac. Preview file sizes, test a clip and compare details. Keep every original."><link rel="icon" href="img/Silver.png"><link rel="stylesheet" href="style.css?v=sample-1">
+<meta name="description" content="A minus button for your files. Compress images, videos and PDFs locally on your Mac. Preview file sizes, test a clip and compare details. Keep every original."><link rel="icon" href="img/Silver.png"><link rel="stylesheet" href="style.css?v=maker-1">
 </head><body>
 <header><div class="brand"><img src="img/Silver.png" alt="">MinusByte</div><nav class="nav"><a href="zh.html" hreflang="zh-Hans">简体中文</a><a href="https://github.com/zjyart/MinusByte">GitHub ↗</a></nav></header>
 <main class="wrap">
@@ -33,6 +33,26 @@
     </div>
     <figcaption><span>Original <b>1.68 MB</b></span><span>Compressed <b>560 KB</b></span></figcaption>
   </figure>
+</section>
+<section class="help mb-letter" id="story" aria-labelledby="mb-author-title">
+<div class="mb-signed"><h2 id="mb-author-title">A note from the maker</h2><span>Junyu Zhao</span></div>
+<div class="mb-text">
+<p>When I made MinusByte, I wanted to make images, videos and PDFs smaller while keeping the details we care about easy to see. I wanted to leave the choice of how small to go up to you.</p>
+<p class="mb-example">Here’s an example I keep coming back to. All that separates <span class="mb-number">12<span>.</span>8</span> from <span class="mb-number">128</span> is a decimal point.</p>
+<p>A decimal point in a screenshot. A menu label in a screen recording. A tiny annotation in a portfolio. Sometimes the smallest detail carries the most important information.</p>
+<p>So I put the file size estimate, the quality slider and the before-and-after view in one little window.</p>
+<p>Move the slider to see how small your file could get. Zoom in to check the details. If you have a long video, try a few seconds first and then decide.</p>
+<p>All compression happens on your Mac. You always have the original if you want to try again.</p>
+<p>That’s what I mean by a minus button for your files.</p>
+<p>There are already plenty of ways to compress a file. I wanted to take it one step further. If two images look almost identical side by side, could the file be a little smaller still?</p>
+<p>During development, I worked with GPT‑6.3 Astra from OpenAI to compare images and measurements before and after compression. Those small adjustments added up to the version you see today.</p>
+<p>Along the way, I ran three studies. If you’re curious, open any of the questions below.</p>
+<div class="mb-studies">
+<details><summary>What happens if the digits move by one pixel?</summary><p>I made two images, one with a decimal point and one without, keeping the digits in exactly the same positions. Then I shifted the whole line by one pixel and compressed both images again with the same WebP settings. Sometimes a pair that had been different now matched pixel for pixel. Looking at the overall error alone could miss that change.</p></details>
+<details><summary>Does a blue dot stay different from an orange one?</summary><p>I made blue and orange versions of the same decimal point and raised the WebP quality from Q40 to Q80. More pairs retained a difference overall. But some pairs that had been different came out identical at the higher setting. I compared pixels here. Whether people can tell the colours apart is a separate question.</p></details>
+<details><summary>Can one box bring back a missed subject?</summary><p>I used synthetic images with textured backgrounds. When the initial cutout missed part of the middle subject, I simulated drawing a box around it. That helped in some cases, and shifting the box could change the result. I still need to see how this works when people draw their own boxes on real photos.</p></details>
+</div>
+</div>
 </section>
 <section class="help" aria-labelledby="questions">
   <h2 id="questions">Good to know</h2>
