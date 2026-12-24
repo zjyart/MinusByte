@@ -1,10 +1,18 @@
 [![MinusByte，在 Mac 上压缩图片、视频和 PDF](docs/img/hero-zh.png)](https://zjyart.github.io/MinusByte/zh.html)
 
-[**下载 Mac 版 ↓**](https://github.com/zjyart/MinusByte/releases/download/v0.10.3/MinusByte-0.10.3-Mac.zip)　·　[浏览产品页](https://zjyart.github.io/MinusByte/zh.html)　·　[English](README.md)　·　[更新记录](https://github.com/zjyart/MinusByte/releases/latest)
+[**下载 Mac 版 ↓**](https://github.com/zjyart/MinusByte/releases/download/v0.15.0/MinusByte-0.15.0-Mac.zip)　·　[浏览产品页](https://zjyart.github.io/MinusByte/zh.html)　·　[English](README.md)　·　[更新记录](https://github.com/zjyart/MinusByte/releases/latest)
 
-**Apple 芯片 · macOS 15 或更高版本 · ZIP 约 5.0 MB**
+**Apple 芯片 · macOS 15 或更高版本 · ZIP 约 5.1 MB**
 
-解压后把 MinusByte 移到「应用程序」。当前版本采用本机临时签名，**未经 Apple 公证**。macOS 可能阻止首次打开，请先核对来源和 [SHA-256 校验值](https://github.com/zjyart/MinusByte/releases/download/v0.10.3/SHA256SUMS.txt)。
+解压后把 MinusByte 移到「应用程序」。当前版本采用本机临时签名，**未经 Apple 公证**。macOS 可能阻止首次打开，请先核对来源和 [SHA-256 校验值](https://github.com/zjyart/MinusByte/releases/download/v0.15.0/SHA256SUMS.txt)。
+
+## 0.15.0 更新
+
+- **一个点，差了十倍。** 12.8 少了小数点，就成了 128。压缩部分静态图片时，如果小标点变淡，智能画质保护会尝试提高质量。副本可能变大，重要数字请放大对照原图。
+- **留下字标，还是连云朵一起？** 打开「抠图」，点画面或圆形缩略图选择主体。漏选了就点「＋」框住它，再导出透明 PNG。普通压缩会保留背景。
+- **有时间，再试一次** 在「更多选项」里开启深度压缩，给图片、视频和 PDF 多一些试压时间。有些文件已接近最小体积，额外耗时未必能换来更小的副本。
+
+再次处理文件时，请留意上次使用的限重、静音与输出格式。
 
 ## 能压到多小？
 
@@ -21,7 +29,7 @@
 ## 语言、更新与隐私
 
 - **语言** 默认英文。在 Settings → Language 中选择简体中文、英文或跟随系统。
-- **更新** 每天通过 GitHub 自动检查。可选「立即更新」或「3 天内不再提醒」。当前位置无法直接更新时，点「查看下载页」可前往 GitHub。暂停期间仍可在「设置」中手动检查。应用会在更新后重启，请先完成当前任务。
+- **更新** 每天通过 GitHub 自动检查。可选「立即更新」、「3 天内不再提醒」，也可在设置中跳过下一版本的自动提醒。当前位置无法直接更新时，点「查看下载页」可前往 GitHub。暂停期间仍可在「设置」中手动检查。应用会在更新后重启，请先完成当前任务。
 - **隐私** 预览和压缩在本机完成。使用统计默认开启，随机安装编号、应用与设备概况和每日计数会发送至 zhaojunyu.com。统计不包含文件内容、名称、缩略图或路径，可在设置中关闭。
 
 欢迎[反馈问题](https://github.com/zjyart/MinusByte/issues)，请避免附带私人文件和路径。

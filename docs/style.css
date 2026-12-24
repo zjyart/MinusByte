@@ -39,3 +39,14 @@ html[lang^=zh] h2,html[lang^=zh] .intro>p{letter-spacing:0;line-height:1.55}
 @media(max-width:740px){.hero,.study,.faq{grid-template-columns:1fr;gap:30px}.hero{padding:44px 6% 30px;text-align:center;background:linear-gradient(160deg,#e1e7ef,#f0f4fa 41%,#bfd7f8)}.hero:before{display:none}.brand{font-size:16px;gap:6px}.brand img{width:29px;height:29px}.nav{font-size:13px;gap:15px}header{height:68px}.icon{width:66px;height:66px;margin-bottom:19px}h1{font-size:clamp(36px,10.8vw,68px)}.intro>p{font-size:17px;margin:18px auto 24px}.intro small{font-size:12px;margin-top:12px}.mosaic i{top:calc(72% + var(--y)*4.4vw);width:4.3vw;left:calc(var(--x)*4.2% - 60%)}.show{max-width:320px}.screen:after{font-size:min(2.55vw,10px)}.reading{margin:66px 4% 50px}.study{padding-bottom:30px}.study p,.faq p{font-size:16px}.example{padding:0}.faq{padding-top:37px}.example strong{font-size:18px}footer{font-size:13px}}
 @media(max-width:355px){.brand img{display:none}.nav{gap:10px}.get{padding:14px 17px}.show label{font-size:12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.show{grid-template-columns:repeat(4,minmax(0,1fr))}
+#d:checked~figure img:nth-child(4),#c:checked~.screen:after{opacity:1}
+.screen img{height:100%;object-fit:cover;object-position:center top}
+.show input:focus-visible+label{outline:2px solid #2355fb;outline-offset:2px}
+.study.update{margin-bottom:70px;align-items:start}
+.update .eyebrow{font-family:inherit;letter-spacing:.08em;font-size:13px;font-weight:650}
+.update h2{line-height:1.13;text-wrap:balance}
+.update h3{margin:0 0 8px;font-size:21px;letter-spacing:-.02em;line-height:1.35;text-wrap:pretty}
+.details p+h3{margin-top:26px}
+@media(max-width:740px){.study.update{margin-bottom:40px}.update h3{font-size:19px}}
