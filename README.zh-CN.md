@@ -1,4 +1,4 @@
-[![MinusByte · 给文件加个减号。](docs/img/minus-zh.png)](https://zjyart.github.io/MinusByte/zh.html)
+[![MinusByte · 给文件做减法](docs/img/minus-jianfa-zh.png)](https://zjyart.github.io/MinusByte/zh.html)
 
 [**下载 Mac 版 ↓**](https://github.com/zjyart/MinusByte/releases/download/v0.15.0/MinusByte-0.15.0-Mac.zip)　·　[浏览产品页](https://zjyart.github.io/MinusByte/zh.html)　·　[English](README.md)　·　[更新记录](https://github.com/zjyart/MinusByte/releases/latest)
 
