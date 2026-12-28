@@ -62,7 +62,7 @@ if(en){
  copy.alt='JPEG copy';$('.original img').alt='FlowAt original PNG'
 }
 function seek(){
- const v=Number(split.value)
+ const v=Number(split.value);copy.style.visibility=v===100?'hidden':''
  $('.original').style.clipPath='inset(0 '+(100-v)+'% 0 0)'
  $('.handle').style.transform='translateX('+(f.clientWidth*v/100-1)+'px)'
  split.setAttribute('aria-valuetext',text('原图占 '+v+'%，副本占 '+(100-v)+'%',v+'% original, '+(100-v)+'% copy'))
@@ -86,11 +86,11 @@ const selectQuality=connect(async q=>{
  $('.mb-choice span').textContent=text('节省 ','Save ')+saving
  quality.setAttribute('aria-valuetext',text('画质 ','Quality ')+q+'%')
  right.textContent=text('载入中…','Loading…')
- pic.src=q===80?'flow-q80.jpg':'q/'+q+'.jpg'
+ pic.src=q===100?'flow.png':q===80?'flow-q80.jpg':'q/'+q+'.jpg'
  try{await pic.decode()}catch{if(id===turn)right.textContent=text('副本加载失败','Copy unavailable');return}
  if(id!==turn)return
  copy.src=pic.src
- right.textContent='Q'+q+'　'+format(result)
+ right.textContent=q===100?text('原件','Original'):'Q'+q+'　'+format(result)
 })
 quality.oninput=()=>selectQuality(qs[quality.value])
 ratio.onchange=()=>selectQuality(ratio.value)

@@ -3,7 +3,7 @@
   const $=selector=>document.querySelector(selector);
   // Explicit PNG output from the Mac encoder. Several settings share the same pixels.
   const original=1680260;
-  const records=[[40,231179],[62,423066],[80,560338],[92,941826],[100,1278113]];
+  const records=[[40,231179],[62,423066],[80,560338],[92,941826],[100,original]];
   const nav=$('nav'), split=$('.split'), slider=$('input'), zoom=$('#zoom');
   if(en){
     document.documentElement.lang='en';document.title='MinusByte · PNG sizes';
@@ -30,7 +30,7 @@
     const [key,n]=records[q<55?0:q<75?1:q<90?2:q<100?3:4];
     const amount=saved(original,n);
     const img=new Image();
-    img.src='icon-q'+key+'.png';
+    img.src=key===100?'icon-original.png':'icon-q'+key+'.png';
     for (const button of nav.children) button.setAttribute('aria-pressed',String(Number(button.dataset.q)===key));
     $('#quality').textContent='Q'+q;
     $('em').textContent=amount;
@@ -43,10 +43,10 @@
     }
     if(revision!==current)return;
     $('#copy').src=img.src;
-    $('#after').textContent=text('副本','Copy');
+    $('#after').textContent=key===100?text('原件','Original'):text('副本','Copy');
   });
   function compare(){
-    const n=slider.valueAsNumber;
+    const n=slider.valueAsNumber;$('#copy').style.visibility=n===100?'hidden':'';
     split.style.setProperty('--split',n+'%');
     slider.setAttribute('aria-valuetext',text('原图 '+n+'%，副本 '+(100-n)+'%',n+'% original, '+(100-n)+'% copy'));
   }
