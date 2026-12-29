@@ -137,7 +137,9 @@
       g.fillStyle=ink;g.beginPath();g.roundRect(-.75,-18,1.5,10,1);g.fill();g.restore();
     }
     const schedule=()=>{if(!job&&view&&!document.hidden&&params)job=requestAnimationFrame(frame)};
-    function frame(now){
+    function frame(){
+      // Use the same local time origin for the click and every draw in embedded demos.
+      const now=performance.now();
       job=0;if(!params||!view||document.hidden)return;
       if(anim){
         const t=clamp((now-anim.start)/anim.length),ease=t*t*(3-2*t);
