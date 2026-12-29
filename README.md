@@ -1,12 +1,12 @@
 [![MinusByte · A minus button for your files.](docs/img/minus.png)](https://zjyart.github.io/MinusByte/)
 
-[**Download for Mac ↓**](https://github.com/zjyart/MinusByte/releases/download/v0.18.1/MinusByte-0.18.1-Mac.zip)　·　[Explore the app](https://zjyart.github.io/MinusByte/)　·　[简体中文](README.zh-CN.md)　·　[Release notes](https://github.com/zjyart/MinusByte/releases/latest)
+[**Download for Mac ↓**](https://github.com/zjyart/MinusByte/releases/download/v0.18.2/MinusByte-0.18.2-Mac.zip)　·　[Explore the app](https://zjyart.github.io/MinusByte/)　·　[简体中文](README.zh-CN.md)　·　[Release notes](https://github.com/zjyart/MinusByte/releases/latest)
 
 Apple Silicon · macOS 15+ · [Not notarized by Apple · First launch](#installation-and-first-launch)
 
 Compress images, videos and PDFs on your Mac. See the estimated size as you adjust quality, then zoom in to compare. Your originals stay intact.
 
-At 100%, view the original without re-encoding. For websites and batch work, use the [built-in CLI](CLI.md).
+Choose Lite, Balanced or Fine, then drag to fine-tune. At 100%, view the original without re-encoding. For websites and batch work, use the [built-in CLI](CLI.md).
 
 [Compare the two icons →](https://zjyart.github.io/MinusByte/#compare)　1.68 MB → 560 KB
 
@@ -27,7 +27,7 @@ Three studies examine visual hierarchy, decimal points and the details we look a
 
 ## Installation and first launch
 
-Unzip MinusByte and move it to Applications. This ad hoc signed build is not notarized by Apple. macOS may block the first launch. Verify the source and [SHA-256 checksum](https://github.com/zjyart/MinusByte/releases/download/v0.18.1/SHA256SUMS.txt) before opening it.
+Unzip MinusByte and move it to Applications. This ad hoc signed build is not notarized by Apple. macOS may block the first launch. Verify the source and [SHA-256 checksum](https://github.com/zjyart/MinusByte/releases/download/v0.18.2/SHA256SUMS.txt) before opening it.
 
 Compression and cutouts run on your Mac. Usage statistics are on by default. Turn them off in Settings. [Privacy, language and updates](https://zjyart.github.io/MinusByte/#questions)
 
