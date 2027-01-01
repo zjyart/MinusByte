@@ -1,6 +1,8 @@
 [![MinusByte · A minus button for your files.](docs/img/minus.png)](https://zjyart.github.io/MinusByte/)
 
-[**Download for Mac ↓**](https://github.com/zjyart/MinusByte/releases/download/v0.18.2/MinusByte-0.18.2-Mac.zip)　·　[Explore the app](https://zjyart.github.io/MinusByte/)　·　[简体中文](README.zh-CN.md)　·　[Release notes](https://github.com/zjyart/MinusByte/releases/latest)
+[**Download for Mac ↓**](https://github.com/zjyart/MinusByte/releases/download/v0.18.3/MinusByte-0.18.3-Mac.zip)　·　[Explore the app](https://zjyart.github.io/MinusByte/)　·　[简体中文](README.zh-CN.md)　·　[Release notes](https://github.com/zjyart/MinusByte/releases/latest)
+
+App 0.18.3 · Compression engine 1.9.1
 
 Apple Silicon · macOS 15+ · [Not notarized by Apple · First launch](#installation-and-first-launch)
 
@@ -27,7 +29,7 @@ Three studies examine visual hierarchy, decimal points and the details we look a
 
 ## Installation and first launch
 
-Unzip MinusByte and move it to Applications. This ad hoc signed build is not notarized by Apple. macOS may block the first launch. Verify the source and [SHA-256 checksum](https://github.com/zjyart/MinusByte/releases/download/v0.18.2/SHA256SUMS.txt) before opening it.
+Unzip MinusByte and move it to Applications. This ad hoc signed build is not notarized by Apple. macOS may block the first launch. Verify the source and [SHA-256 checksum](https://github.com/zjyart/MinusByte/releases/download/v0.18.3/SHA256SUMS.txt) before opening it.
 
 Compression and cutouts run on your Mac. Usage statistics are on by default. Turn them off in Settings. [Privacy, language and updates](https://zjyart.github.io/MinusByte/#questions)
 
