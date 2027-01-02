@@ -115,8 +115,14 @@
       const pct=exact?'100%':(fraction/10).toFixed(1)+'%';
       const text=((params.est||(precise&&touch?.drag))&&!exact?'≈':'')+asSize(bytes);
       const put=(el,str)=>{if(el.textContent!==str)el.textContent=str};
-      put(at('.read b'),text);
-      put(badge,exact?(params.en?'Original':'原件'):(params.en?'Save ':'省 ')+((1000-fraction)/10).toFixed(1)+'%');
+      const summary=optSummary()&&!precise;
+      function optSummary(){return host.hasAttribute('data-presets')}
+      const b1=at('.read b')
+      b1.style.cssText=summary?'font:600 14px -apple-system,sans-serif;letter-spacing:0':''
+      badge.style.cssText=summary?'background:transparent;padding:0;color:'+ink+';font-size:14px;text-align:left':''
+      read.style.gap=summary?'8px':''
+      put(b1,summary?(params.en?'Preset':'压缩档位'):text);
+      put(badge,summary?(idx===-1?exact?(params.en?'Original':'原件'):'Q'+params.q:(params.en?['Lite','Balanced','Fine']:['轻量','均衡','精细'])[idx]):exact?(params.en?'Original':'原件'):(params.en?'Save ':'省 ')+((1000-fraction)/10).toFixed(1)+'%');
       badge.classList.toggle('original',exact);
       const hint=idx<0?'Q'+params.q:(params.en?['Small','Best','Fine']:['更小','推荐','细节'])[idx];
       const tagX=precise?x:x-span/6;

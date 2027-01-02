@@ -1,0 +1,9 @@
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>MinusByte · Visual identity</title>
+<style>body{margin:0;display:grid;grid-template-rows:minmax(0,1fr) 40px;height:100dvh;gap:8px}img{width:100%;height:100%;object-fit:contain}nav{display:flex;align-items:center;gap:20px;justify-content:center;font:14px system-ui}button{border:0;border-radius:100px;cursor:pointer;font-size:20px;padding:5px 18px;color:#105cbd;background:#e1edff}button:disabled{opacity:.4}</style>
+<img src="identity.png" alt="Cloud cover"><nav><button>←</button><span>1 / 2</span><button>→</button></nav><script>
+const en=location.search.includes('lang=en'),bs=document.querySelectorAll('button'),im=document.querySelector('img')
+document.documentElement.lang=en?'en':'zh-CN'
+function show(i){bs[i].disabled=true;bs[1-i].disabled=false;im.src=['identity.png','icons.png'][i];im.alt=(en?['Cloud cover','App icons']:['蓝天封面','应用图标'])[i];document.querySelector('span').innerText=(i+1)+' / 2'}
+bs.forEach((b,i)=>{b.ariaLabel=(en?['Previous page','Next page']:['上一页','下一页'])[i];b.onclick=()=>show(i)})
+show(0)
+</script></html>

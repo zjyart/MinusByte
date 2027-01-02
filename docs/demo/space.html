@@ -32,9 +32,9 @@ footer{gap:10px}
 @media(max-width:530px){footer{flex-direction:column;align-items:stretch}nav button{flex:1}output{text-align:center}body{gap:12px}}
 @media(max-width:429px){header{display:grid;grid-template-columns:1fr auto;row-gap:9px}#icon{grid-column:2;grid-row:1}.mb-choice{grid-column:1/-1;padding:5px;min-height:34px}body{gap:10px}.mb-choice{font-size:13px}nav button{height:32px;padding-block:3px}}
 </style>
-<header><div><p id="label">三份文件共省下</p><h2>12.94 MB</h2></div><label class="mb-choice"><span></span><select aria-label="选择整批节省比例"></select></label><button id="icon" title="切换应用图标" aria-label="切换到晴空方格图标"><img src="Silver.png" alt=""></button></header>
+<header><div><p id="label">三份文件共省下</p><h2>…</h2></div><label class="mb-choice"><span></span><select aria-label="选择整批节省比例"></select></label><button id="icon" title="切换应用图标" aria-label="切换到银灰墨字图标"><img src="Sky.png" alt=""></button></header>
 <section><canvas aria-label="亮色像素代表压缩后保留的文件体积"></canvas></section>
-<footer><nav aria-label="输出质量"><button>Q40</button><button>Q62</button><button>Q80</button><button>Q92</button></nav><output>15.27 → 2.33 MB</output></footer>
+<footer><nav aria-label="输出质量"><button>Q40</button><button>Q62</button><button>Q80</button><button>Q92</button></nav><output>…</output></footer>
 <script src="weights.js"></script><script src="metrics.js"></script>
 <script>
 const buttons=[...document.querySelectorAll('nav button')],head=document.querySelector('h2'),out=document.querySelector('output'),icon=document.querySelector('#icon'),canvas=document.querySelector('canvas'),c=canvas.getContext('2d'),reduced=matchMedia('(prefers-reduced-motion: reduce)')
@@ -49,7 +49,7 @@ if(en){
  ratio.setAttribute('aria-label','Choose batch savings')
 }
 const total=sample(80).raw,mb=n=>(n/1e6).toFixed(2)
-let blue=false,target=0,current=0,raf=0,seen=false,first=true
+let blue=true,target=0,current=0,raf=0,seen=false,first=true
 function draw(){
  let w=canvas.width,h=canvas.height,cols=w<420*devicePixelRatio?25:50,rows=Math.max(3,Math.round(cols*h/w)),s=Math.min(w/cols,h/rows)
  c.clearRect(0,0,w,h)
@@ -86,15 +86,20 @@ function set(q){
  if(first){current=1;first=false}
  render()
 }
-icon.onclick=()=>{
- blue=!blue
+window.setDemoIcon=key=>{
+ if(blue===(key==='sky'))return
+ blue=key==='sky'
  const img=icon.querySelector('img')
  img.src=blue?'Sky.png':'Silver.png'
- const brand=window.frameElement?.ownerDocument.querySelector('.mp-brand .brand-icon')
- if(brand)brand.style.backgroundImage='url('+img.src+')'
+ // The parent keeps the header and settings in sync across language changes.
  icon.setAttribute('aria-label',en?'Switch app icon':blue?'切换到银灰墨字图标':'切换到晴空方格图标')
  if(!reduced.matches)img.animate([{transform:'rotate(-8deg) scale(.88)'},{transform:'rotate(3deg) scale(1.05)'},{transform:'none'}],{duration:310,easing:'ease-out'})
  draw()
+}
+icon.onclick=()=>{
+ const key=blue?'silver':'sky'
+ window.setDemoIcon(key)
+ window.frameElement?.onDemoIcon?.(key)
 }
 const choose=connect(set)
 buttons.forEach(b=>b.onclick=()=>choose(b.textContent.slice(1)))

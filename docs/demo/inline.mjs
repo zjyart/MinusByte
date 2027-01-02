@@ -36,6 +36,51 @@ export function mountCompression(reader, signal) {
     listen(peer,'load',()=>peer.contentWindow?.setSampleQuality?.(selected));
   }
   listen(choice,'change',()=>share(Number(choice.value),choice));
+  // Use the actual reading viewport. Native iframe lazy loading starts all five
+  // demos several screens early in a nested mobile reader.
+  const pending = [...reader.querySelectorAll('iframe[data-demo-src]')];
+  const mobile = matchMedia('(max-width: 900px)');
+  const article = reader.querySelector('.mb-rest');
+  let expanded = mobile.matches && article?.open, observer;
+  if (article) listen(article, 'toggle', () => {
+    if (mobile.matches) expanded = article.open;
+  });
+  function watchDemos() {
+    if (article) article.open = !mobile.matches || expanded;
+    observer?.disconnect();
+    const port = reader.querySelector(mobile.matches ? '.editorial-layout' : '.editorial-scroll');
+    observer = new IntersectionObserver(entries => {
+      for (const {target, isIntersecting} of entries) {
+        if (signal.aborted || !isIntersecting || target.hasAttribute('src')) continue;
+        observer.unobserve(target);
+        target.src = target.dataset.demoSrc;
+      }
+    }, {root:port, rootMargin:'220px 0px'});
+    for (const frame of pending) if (!frame.hasAttribute('src')) observer.observe(frame);
+  }
+  if (pending.length || article) {
+    watchDemos();
+    listen(mobile, 'change', watchDemos);
+    signal.addEventListener('abort', () => observer.disconnect(), {once:true});
+  }
+  // One icon choice per reader visit, including the lazy batch demo.
+  let iconKey='sky';
+  const batch=reader.querySelector('.mp-space iframe');
+  function setIcon(key) {
+    if (key!=='sky' && key!=='silver') return;
+    iconKey=key;
+    const sky=key==='sky';
+    root.classList.toggle('mp-sky',sky);
+    const brand=reader.querySelector('.mp-brand .brand-icon');
+    if(brand) brand.style.backgroundImage='url("'+url((sky?'Sky':'Silver')+'.png')+'")';
+    panel.contentWindow?.setDemoIcon?.(key);
+    batch?.contentWindow?.setDemoIcon?.(key);
+  }
+  if (batch) {
+    batch.onDemoIcon=setIcon;
+    listen(batch,'load',()=>batch.contentWindow?.setDemoIcon?.(iconKey));
+    signal.addEventListener('abort',()=>{batch.onDemoIcon=null},{once:true});
+  }
   let mode = 'small', visible = false;
   function fit() {
     const {clientWidth: w, clientHeight: h} = viewport;
@@ -81,21 +126,19 @@ export function mountCompression(reader, signal) {
       note.textContent = !original ? tr('内置示例','Sample files') : !measured ? tr('高级选项仅作演示','Options preview') :
         'Q'+quality+' · '+(locked?tr('节省 ','Saved ')+saved(original,output):tr('实测','Measured'));
     },
-    icon22(key) {
-      const sky=key==='sky';
-      root.classList.toggle('mp-sky',sky);
-      const brand=reader.querySelector('.mp-brand .brand-icon');
-      if(brand) brand.style.backgroundImage='url("'+url((sky?'Sky':'Silver')+'.png')+'")';
-    },
+    icon22:setIcon,
     preview15(index,quality) {
       if(![0,1,2].includes(index) || modal.open)return;
-      comparison.hidden = index!==0;
-      photo.hidden = index===0;
+      comparison.hidden = index===1;
+      photo.hidden = index!==1;
       modal.querySelector('strong').textContent = index===0?tr('对比画质','Compare quality'):tr('Mac 版画质对比 · Q80','Mac preview · Q80');
       if(!index) {
         // Avoid leaving an extra browser history entry for every comparison.
-        comparison.contentWindow.location.replace(url('compare.html?q='+Number(quality)+(english?'&lang=en':'')));
-      } else photo.src=url(index+'.jpg');
+        comparison.contentWindow.location.replace(url('compare.html?q='+Number(quality)+(reader.lang==='en'||english?'&lang=en':'')));
+      } else if(index===2) {
+        modal.querySelector('strong').textContent=tr('MinusByte 品牌手册 · 保留原件','MinusByte identity · Original kept');
+        comparison.contentWindow.location.replace(url('book.html?lang='+(english?'en':'zh')));
+      } else photo.src=url('1.jpg');
       modal.showModal();
     }
   };
@@ -108,6 +151,7 @@ export function mountCompression(reader, signal) {
     const app = panel.contentWindow;
     if(!app?.syncProject) return;
     if(selected!==80)app.setSampleQuality?.(selected);
+    app.setDemoIcon?.(iconKey);
     app.syncProject();
     root.dataset.loaded='true';
     app.visible22(visible);

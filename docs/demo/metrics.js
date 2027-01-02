@@ -3,7 +3,7 @@
   const en = new URLSearchParams(location.search).get('lang') === 'en';
   const text = (zh, english) => en ? english : zh;
   const stops = Object.keys(window.weights22).map(Number);
-  const sizes = [1798175, 9880686, 3591308];
+  const sizes = window.weights22[100];
   const sum = a => a.reduce((x, y) => x + y, 0);
   const bytes = n => n < 1e6 ? Math.round(n / 1000) + ' KB' : (n / 1e6).toFixed(2) + ' MB';
   const saved = (a,b) => (100 * (1 - b/a)).toFixed(1) + '%';

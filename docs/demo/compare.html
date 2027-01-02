@@ -5,9 +5,11 @@
 @font-face{font-family:Grid;src:url(Lime.ttf)}
 *{box-sizing:border-box}
 body{margin:0;color:#172231;font:14px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
-main{width:100%;display:grid;grid-template-rows:minmax(90px,1fr) auto auto;gap:11px;height:min(100dvh,calc(56.28vw + 112px))}
+main{width:100%;display:grid;grid-template-rows:minmax(90px,1fr) auto auto;gap:11px;height:min(100dvh,calc(62.5vw + 112px))}
 figure{position:relative;margin:0;isolation:isolate;overflow:hidden;border-radius:16px;background:#314979;--x:50%;--y:50%;--z:1}
 figure img{width:100%;height:100%;display:block;object-fit:cover;transform:scale(var(--z));transform-origin:var(--x) var(--y);pointer-events:none}
+figure[aria-busy=true] :is(.handle,.original){visibility:hidden}
+#split:disabled{pointer-events:none}
 .layer{position:absolute;inset:0}.original{clip-path:inset(0 50% 0 0)}
 .tag{position:absolute;top:13px;left:13px;font-size:12px;background:#0d1c38c4;color:white;padding:5px 11px;border-radius:20px}
 .right{left:auto;right:13px}
@@ -34,39 +36,52 @@ button[aria-pressed=true]{background:white;color:#151b2b;box-shadow:0 1px 3px #1
 #split::-moz-range-thumb{width:1px;height:1px;border:0}
 </style>
 <main>
-<figure>
-<div class="layer"><img id="copy" src="flow-q80.jpg" alt="压缩后的 JPEG 副本"></div>
-<div class="layer original"><img src="flow.png" alt="FlowAt 海面和浮标的 PNG 原图"></div>
-<span class="tag">原图　1.80 MB</span><span class="tag right">Q80　258 KB</span>
+<figure aria-busy="true">
+<div class="layer"><img id="copy" src="sky/80.jpg" alt="压缩后的 JPEG 副本"></div>
+<div class="layer original"><img src="cover.png" alt="MinusByte 蓝天封面的 PNG 原图"></div>
+<span class="tag" role="status">原图载入中…</span><span class="tag right">Q80　236 KB</span>
 <div class="handle" aria-hidden="true"><b><svg viewBox="0 0 24 24" width="19" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"><path d="M9 7l-5 5 5 5m6-10 5 5-5 5"/></svg></b></div>
-<input type="range" aria-label="拖动查看原图和副本" id="split" min="0" max="100" value="50">
+<input type="range" aria-label="拖动查看原图和副本" id="split" disabled min="0" max="100" value="50">
 </figure>
-<nav aria-label="放大查看"><button aria-pressed="true">全图</button><button aria-pressed="false">文字</button><button aria-pressed="false">浪花</button><button aria-pressed="false">浮标</button></nav>
-<div class="quality-line"><strong>Q80</strong><input type="range" id="quality" aria-label="压缩质量"><label class="mb-choice"><span>节省 85.7%</span><select aria-label="选择图片节省比例"></select></label></div>
+<nav aria-label="放大查看"><button aria-pressed="true">全图</button><button aria-pressed="false">文字</button><button aria-pressed="false">云层</button><button aria-pressed="false">像素</button></nav>
+<div class="quality-line"><strong>Q80</strong><input type="range" id="quality" aria-label="压缩质量"><label class="mb-choice"><span>节省 88.1%</span><select aria-label="选择图片节省比例"></select></label></div>
 </main>
 <script src="weights.js"></script><script src="metrics.js"></script>
 <script>
 const $=q=>document.querySelector(q), f=$('figure'), split=$('#split'), quality=$('#quality'), right=$('.right'), copy=$('#copy')
-const options=[...document.querySelectorAll('button')], samples=[[1,50,50],[3.8,31,39],[4,46,74],[3,75,42]]
+const options=[...document.querySelectorAll('button')], samples=[[1,50,50],[3.8,32,45],[4,26,85],[4,86,80]]
 const {en,text,stops:qs,connect,options:build,sample,bytes:format}=mbSamples
 const ratio=$('select')
 build(ratio,[0])
 if(en){
  document.documentElement.lang='en';document.title='MinusByte · Compare'
- options.forEach((el,i)=>el.textContent=['Full','Text','Waves','Buoy'][i])
- $('.tag').textContent='Original　1.80 MB'
+ options.forEach((el,i)=>el.textContent=['Full','Text','Clouds','Pixels'][i])
+ $('.tag').textContent='Loading original…'
  split.setAttribute('aria-label','Compare original and copy')
  quality.setAttribute('aria-label','Output quality')
  ratio.setAttribute('aria-label','Choose image savings')
  $('nav').setAttribute('aria-label','Zoom to detail')
- copy.alt='JPEG copy';$('.original img').alt='FlowAt original PNG'
+ copy.alt='JPEG copy';$('.original img').alt='MinusByte original PNG'
 }
+// While the lossless PNG arrives, show only the labeled copy. Never present
+// two identical halves as a completed comparison.
+const original=$('.original img')
+function originalReady(){
+ const ready=original.naturalWidth>0
+ $('.tag').textContent=ready ? text('原图　1.98 MB','Original　1.98 MB') : text('原图暂不可用','Original unavailable')
+ f.setAttribute('aria-busy','false')
+ split.disabled=!ready
+ if(!ready) $('.handle').hidden=true
+ seek()
+}
+if(original.complete)originalReady()
+else { original.onload=originalReady; original.onerror=originalReady }
 function seek(){
  const v=Number(split.value);copy.style.visibility=v===100?'hidden':''
  $('.original').style.clipPath='inset(0 '+(100-v)+'% 0 0)'
  $('.handle').style.transform='translateX('+(f.clientWidth*v/100-1)+'px)'
  split.setAttribute('aria-valuetext',text('原图占 '+v+'%，副本占 '+(100-v)+'%',v+'% original, '+(100-v)+'% copy'))
- $('.tag').hidden=v*f.clientWidth/100<112
+ $('.tag').hidden=!split.disabled && v*f.clientWidth/100<112
  right.hidden=(100-v)*f.clientWidth/100<112
 }
 split.oninput=seek;new ResizeObserver(seek).observe(f)
@@ -86,7 +101,7 @@ const selectQuality=connect(async q=>{
  $('.mb-choice span').textContent=text('节省 ','Save ')+saving
  quality.setAttribute('aria-valuetext',text('画质 ','Quality ')+q+'%')
  right.textContent=text('载入中…','Loading…')
- pic.src=q===100?'flow.png':q===80?'flow-q80.jpg':'q/'+q+'.jpg'
+ pic.src=q===100?'cover.png':q===80?'sky/80.jpg':'sky/'+q+'.jpg'
  try{await pic.decode()}catch{if(id===turn)right.textContent=text('副本加载失败','Copy unavailable');return}
  if(id!==turn)return
  copy.src=pic.src

@@ -1,8 +1,8 @@
 [![MinusByte · 给文件做减法](docs/img/minus-jianfa-zh.png)](https://zjyart.github.io/MinusByte/zh.html)
 
-[**下载 Mac 版 ↓**](https://github.com/zjyart/MinusByte/releases/download/v0.18.5/MinusByte-0.18.5-Mac.zip)　·　[浏览产品页](https://zjyart.github.io/MinusByte/zh.html)　·　[English](README.md)　·　[更新记录](https://github.com/zjyart/MinusByte/releases/latest)
+[**下载 Mac 版 ↓**](https://github.com/zjyart/MinusByte/releases/download/v0.18.6/MinusByte-0.18.6-Mac.zip)　·　[浏览产品页](https://zjyart.github.io/MinusByte/zh.html)　·　[English](README.md)　·　[更新记录](https://github.com/zjyart/MinusByte/releases/latest)
 
-应用 0.18.5 · 压缩内核 1.9.1
+应用 0.18.6 · 压缩内核 1.9.1
 
 Apple 芯片 · macOS 15+ · [未经 Apple 公证，查看首次打开说明](#安装与首次打开)
 
@@ -20,7 +20,7 @@ Apple 芯片 · macOS 15+ · [未经 Apple 公证，查看首次打开说明](#�
 - 给一个文件或整批附件设定大小上限。
 - 先试压几秒录屏，看看菜单里的小字。
 - 核对压缩前后 PDF 的文字和链接。
-- 点选图片里的主体，导出透明 PNG。
+- 点「开始压缩」左侧的「抠图」，选择主体并导出透明 PNG。
 - 在设置的「视觉偏好」里看六张图，点出先注意到的位置。记录留在本机，可用于深度压缩 WebP 时的额外细节检查。
 
 ## 压缩之后，什么必须留下？
@@ -31,7 +31,7 @@ Apple 芯片 · macOS 15+ · [未经 Apple 公证，查看首次打开说明](#�
 
 ## 安装与首次打开
 
-解压后移入「应用程序」。当前版本采用临时签名，未经 Apple 公证。macOS 可能阻止首次打开，请先核对来源和 [SHA-256 校验值](https://github.com/zjyart/MinusByte/releases/download/v0.18.5/SHA256SUMS.txt)。
+解压后移入「应用程序」。当前版本采用临时签名，未经 Apple 公证。macOS 可能阻止首次打开，请先核对来源和 [SHA-256 校验值](https://github.com/zjyart/MinusByte/releases/download/v0.18.6/SHA256SUMS.txt)。
 
 压缩和抠图都在本机完成。使用统计默认开启，可在设置中关闭。[隐私、语言和更新](https://zjyart.github.io/MinusByte/zh.html#questions)
 
