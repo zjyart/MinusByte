@@ -2,6 +2,58 @@
 (() => {
   const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)), blend=(a,b,t)=>a+(b-a)*t;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  // Shared by the public illustrations. This choice only affects drawing.
+  const motionKey='minusbyte.demo.motion';
+  let style='surf';
+  try{if(localStorage.getItem(motionKey)==='tide')style='tide'}catch{}
+  const changeMotion=value=>{
+    style=value==='tide'?'tide':'surf';
+    document.querySelectorAll('[data-motion-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.motionMode===style)));
+    window.dispatchEvent(new Event('sample-motion'));
+  };
+  window.addEventListener('storage',e=>{if(e.key===motionKey)changeMotion(e.newValue)});
+  window.demoMotion={
+    current:()=>style,
+    select:value=>{changeMotion(value);try{localStorage.setItem(motionKey,style)}catch{}}
+  };
+  function water(ctx,length,t,weights,labels){
+    if(length<6)return;
+    ctx.save();
+    ctx.beginPath();ctx.rect(0,-14,length-3,28);ctx.clip();
+    const ripple=style==='tide', scale=weights[0]*.68+weights[1]+weights[2]*1.23;
+    const warm=weights[0]-weights[2], rate=1+weights[2]*.44;
+    const cell=3.5;
+    for(let row=0;row<8;row++){
+      const y=row*cell-14;
+      for(let j=0;j*cell<length-3;j++){
+        const x=j*cell, r=x/length;
+        const wave=Math.sin(x*.06-t*2.05+Math.cos(y*.16+t*.58))*.57+Math.cos(.109*x-.21*y-t*rate)*.43;
+        const mask=labels.some(cx=>Math.abs(x+1.7-cx)<21&&Math.abs(y+1.7)<6.6)?.15:1;
+        const grain=.5+.5*Math.cos(77.143*j+row*11.703+t*.87);
+        const strength=scale*(.29+.71*r)*mask;
+        const level=ripple?wave:Math.sin(x*.044-t*1.45+row*.64)*.36+grain*.84+wave*.34-.35;
+        ctx.fillStyle=level<0?'#142d98':'#fff';
+        ctx.globalAlpha=Math.min(.55,Math.abs(level)*strength*(ripple?.25:.39));
+        ctx.fillRect(x,y,ripple?cell:cell-.23,ripple?cell:cell-.23);
+        if(!ripple&&grain>.67){
+          const p=Math.max(0,Math.sin(t*1.66-j*.29-row*.77+grain*2));
+          ctx.fillStyle='#fff';ctx.globalAlpha=Math.min(.85,p*p*strength*(grain-.67)*2.38);
+          const size=1.6+.7*p+.35*warm;ctx.fillRect(x+.6,y+.6,size,size)
+        }
+      }
+    }
+    if(ripple)for(let k=0;k<2;k++){
+      ctx.beginPath();
+      for(let x=0;x<length;x+=2){
+        const f=x/length, y=(k?4:-4)+(2+4*f)*Math.sin(.057*x-t*(k?1.88:2.15)+k*2.5);
+        if(!x)ctx.moveTo(x,y);else ctx.lineTo(x,y)
+      }
+      const light=ctx.createLinearGradient(0,0,length,0);
+      light.addColorStop(0,'#ffffff1e');light.addColorStop(1,'#ffffff87');
+      ctx.globalAlpha=.75;ctx.lineWidth=1.05;ctx.strokeStyle=light;ctx.stroke();
+    }
+    ctx.restore()
+  }
   const ranges=[
     ['#91f3e3','#59e4ca','#14b79c','#00846c'],
     ['#84efe5','#54ccfb','#205aff','#1056ee'],
@@ -111,7 +163,8 @@
         return center+dx
       });
       if(!washed||touch?.drag){
-        const count=160*(1+.7*weights[2]),reach=Math.min(146,u-4);
+        water(g,u,phase,weights,centers);
+        const count=160*(1+.7*weights[2]),reach=Math.max(0,u-4);
         g.fillStyle='#ffffff';
         for(let j=0;j<count;j++){
           const [t,k,h,v,z]=dust[j],life=(t+phase*(.1+.25*h))%1;
@@ -120,7 +173,7 @@
           const alpha=Math.min(1,life*6,(1-life)*10,clamp((14-Math.abs(py))/4));
           const near=centers.some((p,i)=>Math.abs(p-px)<(params.en&&i===1?26:14)&&Math.abs(py)<6);
           const size=(.35+1.27*v*v)*(.55*weights[0]+.9*weights[1]+1.3*weights[2]);
-          g.globalAlpha=clamp(alpha*(near?.08:1)*(.44+.33*Math.sin(h*36+phase*2.1)+.14*z));
+          g.globalAlpha=clamp((.33+.67*life)*(style==='surf'?1:.6)*alpha*(near?.08:1)*(.44+.33*Math.sin(h*36+phase*2.1)+.14*z));
           g.fillRect(px,py,size,size)
         }
       }
@@ -151,7 +204,7 @@
       if(anim||(!reduced.matches&&params.q!==100))schedule()
     }
     new IntersectionObserver(([v])=>{view=v.isIntersecting;if(view)schedule()}).observe(host);
-    document.addEventListener('visibilitychange',schedule);reduced.addEventListener('change',schedule);
+    window.addEventListener('sample-motion',schedule);document.addEventListener('visibilitychange',schedule);reduced.addEventListener('change',schedule);
     function set(opt){
       const old=params;params=opt;if(!params){anim=touch=null;return}
       const {q,raw,en,table,presets}=opt;
