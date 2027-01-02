@@ -74,7 +74,7 @@
   '.saving{display:inline-block;min-width:70px;padding:0 9px;background:#e8f7ee;color:#008352}.original{color:#475c78;background:#eef3f9}'+
   '.fine{display:flex;gap:6px;align-items:center;justify-content:center;top:19px;right:15px;height:26px;width:67px;background:#f0f2f7}.fine[aria-pressed=true]{background:#142c48;color:white}'+
   '.rail{left:0;top:54px;width:100%;height:74px;touch-action:none;cursor:ew-resize}'+
-  '.rail button{height:35px;top:26px;font-size:12px;font-weight:650;line-height:1;white-space:nowrap;border-radius:15px}'+
+  '.box:not(.tuning) .rail,.box:not(.tuning) .tag{cursor:pointer}.box:not(.tuning) .tag{pointer-events:none}.box:not(.tuning) .end,.tuning .rail button{display:none}.rail button{height:35px;top:26px;font-size:12px;font-weight:650;line-height:1;white-space:nowrap;border-radius:15px}'+
   '.en button[data-i]{font-size:11.5px;letter-spacing:-.35px}.en button[data-i="1"]{font-size:10.7px}'+
   'button[data-i="1"] span:after{display:inline-block;width:4px;height:4px;content:"";margin-left:3px;vertical-align:3px;background:currentColor}'+
   '.rail button:active span{transform:scale(.96)}.rail button span{display:inline-block;transition:transform .16s}'+
@@ -97,19 +97,10 @@
     let seed=1907;
     const rand=()=>((seed=(Math.imul(1664525,seed)+1013904223)>>>0)/4294967296);
     const dust=Array.from({length:272},()=>[rand(),rand(),rand(),rand(),rand()]);
-    function geometry(r,mode,en){
-      const u=span*r, balance=en?62:48;
-      // Keep the labels on either side of the marker even for very small outputs.
-      let count=Math.min(3,mode+1);
-      while(count && u<[0,48,50+balance,102+balance][count])count--;
-      while(count<3 && span-u<[165,118,50][count])count++;
-      let a,b,c;
-      if(!count){a=u+78;b=a+balance+16;c=b+68}
-      if(count===1){a=u;b=Math.min(span-50,a+79);c=Math.min(span,b+62)}
-      if(count===2){a=clamp(u*.53,48,Math.min(u-balance,140));b=u;c=Math.min(span,u+86)}
-      if(count===3){a=clamp(u*.43,49,u-balance-51);b=clamp(u*.69,a+balance,u-49);c=u}
-      const breaks=[count===0?u:0,a,b,c];
-      return [u,...breaks,+(count!==1),+(count!==2),...ranges[mode].flat(),...([0,1,2].map(n=>+(n===mode)))];
+    function geometry(r,mode){
+      const step=span/3, u=precise?span*r:step*Math.min(3,mode+1);
+      return [u,0,step,step*2,span,+(!precise&&mode!==0),+(!precise&&mode!==1),
+        ...ranges[mode].flat(),...[0,1,2].map(n=>+(n===mode))];
     }
     function draw(){
       if(!model)return;
@@ -117,15 +108,20 @@
       const color=i=>'rgb('+model.slice(7+3*i,10+3*i).map(Math.round).join(',')+')';
       const ink=color(3),labels=[o,a,b,c],washed=params.q===100;
       const weights=model.slice(19),level=weights[1]+weights[2]*2;
-      const fraction=Math.round(1000*u/span);
+      const idx=params.presets.indexOf(params.q), row=params.table.find(k=>k.q===params.q);
+      const bytes=precise&&touch?.drag?Math.round(u/span*params.raw):row.bytes;
+      const fraction=Math.round(1000*bytes/params.raw);
       const exact=(washed||touch?.drag)&&fraction===1000;
       const pct=exact?'100%':(fraction/10).toFixed(1)+'%';
-      const text=((params.est||touch?.drag)&&!exact?'≈':'')+asSize(Math.round(u/span*params.raw));
+      const text=((params.est||(precise&&touch?.drag))&&!exact?'≈':'')+asSize(bytes);
       const put=(el,str)=>{if(el.textContent!==str)el.textContent=str};
       put(at('.read b'),text);
       put(badge,exact?(params.en?'Original':'原件'):(params.en?'Save ':'省 ')+((1000-fraction)/10).toFixed(1)+'%');
       badge.classList.toggle('original',exact);
-      tag.style.left=clamp(x-21.5,1,356)+'px';tag.style.background=ink;put(tag,pct);
+      const hint=idx<0?'Q'+params.q:(params.en?['Small','Best','Fine']:['更小','推荐','细节'])[idx];
+      const tagX=precise?x:x-span/6;
+      tag.style.left=clamp(tagX-21.5,1,356)+'px';tag.style.background=ink;
+      put(tag,precise?pct:washed?(params.en?'Original':'原件'):hint);
       g.clearRect(0,0,400,166);
       g.save();
       g.translate(left,mid);
@@ -154,16 +150,16 @@
       g.fillStyle=sheen;g.fillRect(0,-14,u,28);
       const centers=buttons.map((btn,i)=>{
         const lo=labels[i],hi=labels[i+1],center=(lo+hi)/2;
-        const off=Math.abs(u-center),dx=Math.sign(center-u)*Math.max(0,(i===1&&params.en?31:21)-off);
         const white=level>1.45 && i===2 && center<u && !washed;
-        btn.style.left=(left+lo)+'px';btn.style.width=Math.max(0,hi-lo)+'px';
-        btn.style.color=white?'white':(center>u&&btn.getAttribute('aria-pressed')==='true'?ink:'#112942');
-        btn.style.opacity=clamp((off-3)/14);
-        btn.firstElementChild.style.transform='translateX('+dx+'px)';
-        return center+dx
+        btn.style.left=(left+lo)+'px';btn.style.width=(hi-lo)+'px';
+        btn.style.color=white?'white':'#112942';
+        return center
       });
+      if(!precise && u<span-4){
+        g.fillStyle='white';g.beginPath();g.roundRect(u-4,-15,8,30,4);g.fill()
+      }
       if(!washed||touch?.drag){
-        water(g,u,phase,weights,centers);
+        water(g,u,phase,weights,precise?[]:centers);
         const count=160*(1+.7*weights[2]),reach=Math.max(0,u-4);
         g.fillStyle='#ffffff';
         for(let j=0;j<count;j++){
@@ -178,6 +174,9 @@
         }
       }
       g.restore();
+      if(!precise){
+        g.fillStyle=ink;g.beginPath();g.moveTo(tagX-6,mid-32);g.lineTo(tagX,mid-26);g.lineTo(tagX+6,mid-32);g.fill();return
+      }
       g.save();g.translate(x,mid);
       g.fillStyle=ink;
       const d=clamp(x-21.5,1,356)+21.5-x;
@@ -206,36 +205,43 @@
     new IntersectionObserver(([v])=>{view=v.isIntersecting;if(view)schedule()}).observe(host);
     window.addEventListener('sample-motion',schedule);document.addEventListener('visibilitychange',schedule);reduced.addEventListener('change',schedule);
     function set(opt){
-      const old=params;params=opt;if(!params){anim=touch=null;return}
+      const old=params;params=opt;if(!params){precise=false;anim=touch=null;return}
       const {q,raw,en,table,presets}=opt;
       const now=table.find(k=>k.q===q)||table[0],mode=q===100?3:q<(presets[0]+presets[1])/2?0:q<(presets[1]+presets[2])/2?1:2;
       const r=clamp(now.bytes/raw),end=geometry(r,mode,en);
       const names=en?['Lite','Balanced','Fine']:['轻量','均衡','精细'];
       box.classList.toggle('en',en);
       for(const [i,btn] of buttons.entries()){
-        btn.firstElementChild.textContent=names[i];btn.setAttribute('aria-pressed',String(i===mode));
+        btn.firstElementChild.textContent=names[i];btn.setAttribute('aria-pressed',String(q===presets[i]));
         btn.setAttribute('aria-label',names[i]+(i===1?(en?', recommended':'，推荐'):'')+' · Q'+presets[i]);
       }
       at('.end span:last-child').textContent=asSize(raw);
-      at('.fine span').textContent=en?'Tune':'微调';
-      fine.title=en?'Drag at one-quarter speed':'以四分之一速度拖动';
+      box.classList.toggle('tuning',precise);
+      fine.setAttribute('aria-pressed',String(precise));
+      at('.fine span').textContent=precise?(en?'Done':'完成'):(en?'Tune':'微调');
+      fine.title=precise?(en?'Keep this setting and return to presets':'保留当前值并返回三档'):(en?'Fine-tune by size':'按体积微调');
+      tag.tabIndex=precise?0:-1;tag.setAttribute('aria-hidden',String(!precise));
       read.title=cap?(en?'Set target size':'指定大小'):'';
       tag.setAttribute('aria-label',en?'Output size':'输出大小');
       tag.setAttribute('aria-valuemin',table[0].q);tag.setAttribute('aria-valuemax',100);
       tag.setAttribute('aria-valuenow',q);tag.setAttribute('aria-valuetext','Q'+q+' · '+asSize(now.bytes)+' · '+(r*100).toFixed(1)+'%');
-      if(!old||raw!==old.raw||old.en!==en||!view||reduced.matches||touch){
+      if(!old||raw!==old.raw||old.en!==en||!view||reduced.matches||(precise&&touch)){
         anim=null;model=end;draw()
       }else if(q!==old.q||Math.abs(end[0]-(anim?.end||model)[0])>.001){
         anim={starting:model,end,start:performance.now(),length:320};
       }else if(!anim){model=end;draw()}
       schedule()
     }
-    fine.onclick=()=>{precise=!precise;fine.setAttribute('aria-pressed',precise)};
+    fine.onclick=()=>{
+      if(!params)return;
+      precise=!precise;touch=null;anim=null;
+      const value=params;params=null;set(value)
+    };
     if(cap)read.onclick=cap;
     else {read.disabled=true;read.style.cursor='default'}
     buttons.forEach((btn,i)=>btn.onclick=e=>{if(!e.detail&&params)commit(params.presets[i])});
     tag.onkeydown=e=>{
-      const row=params.table,index=row.findIndex(el=>el.q===params.q);
+      if(!precise||!params)return;const row=params.table,index=row.findIndex(el=>el.q===params.q);
       const next={ArrowLeft:index-1,ArrowRight:index+1,ArrowUp:index+1,ArrowDown:index-1,End:row.length-1,Home:0,PageUp:index+3,PageDown:index-3}[e.key];
       if(next==null)return;e.preventDefault();commit(row[clamp(next,0,row.length-1)].q)
     };
@@ -245,14 +251,18 @@
       e.preventDefault();rail.setPointerCapture(e.pointerId);
       const at=local(e);
       touch={id:e.pointerId,at,start:model[0],button:e.target.closest('button'),grip:e.target===tag||Math.abs(at-model[0])<6,drag:false};
-      anim=null
+      if(precise)anim=null
     };
     rail.onpointermove=e=>{
       if(!touch||e.pointerId!==touch.id)return;
+      if(!precise){
+        const n=params.presets[clamp(Math.floor(local(e)*3/span),0,2)];
+        if(n!==params.q)commit(n);return
+      }
       const diff=local(e)-touch.at;
       if(!touch.drag&&Math.abs(diff)<2)return;
       touch.drag=true;
-      const px=clamp((precise||e.shiftKey)?touch.start+diff*.25:touch.grip?touch.start+diff:local(e),0,span);
+      const px=clamp(e.shiftKey?touch.start+diff*.25:touch.grip?touch.start+diff:local(e),0,span);
       const aim=px*params.raw/span;
       const near=params.table.reduce((a,b)=>Math.abs(aim-a.bytes)<=Math.abs(aim-b.bytes)?a:b);
       if(near.q!==params.q&&near.q!==100)commit(near.q);
@@ -265,8 +275,14 @@
     function release(e){
       if(!touch||touch.id!==e.pointerId||!params)return;
       const t=touch;touch=null;
+      if(!precise){
+        if(e.type==='pointerup'){
+          const n=params.presets[clamp(Math.floor(local(e)*3/span),0,2)];
+          if(n!==params.q)commit(n);
+        }
+        set(params);return
+      }
       if(!t.drag&&e.type==='pointerup'&&!t.grip){
-        if(t.button){const n=params.presets[Number(t.button.dataset.i)];if(n===params.q)set(params);else commit(n);return}
         const goal=local(e)*params.raw/span;
         commit(params.table.reduce((a,b)=>Math.abs(goal-a.bytes)<Math.abs(goal-b.bytes)?a:b).q)
       }else if(t.drag&&e.type==='pointerup'&&t.pick&&t.pick!==params.q)commit(t.pick);
